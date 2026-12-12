@@ -1,0 +1,34 @@
+# Conda environment for BE-RNAmap.
+#
+#   conda env create -f environment.yml
+#   conda activate be-rnamap
+#   pytest -m "not slow"
+#
+# Versions are the ones the test suite and the walkthrough are verified against
+# on Python 3.11. The pipeline additionally needs three command-line tools that
+# are not Python packages: the SRA Toolkit, STAR and samtools. See
+# docs/reproduction.md.
+name: be-rnamap
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  # core scientific stack
+  - numpy=2.4.6
+  - pandas=2.3.3
+  - scipy=1.17.1
+  - scikit-learn=1.8.0
+  - pyarrow=23.0.0
+  # testing
+  - pytest=8.*
+  - pip:
+      # model
+      - torch==2.8.0
+      # RNA-FM sequence encoder, imported as `fm`; needed for the full model
+      - fair-esm==2.0.0
+      - rna-fm==0.2.2
+      # secondary structure, used by every feature build
+      - ViennaRNA==2.7.2
+      # BAM access, used by the per-position extraction stage
+      - pysam==0.24.0

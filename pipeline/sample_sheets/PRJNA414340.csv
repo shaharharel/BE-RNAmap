@@ -1,0 +1,3 @@
+run_accession,bioproject,construct,deaminase,editor_type,condition,replicate
+SRR8582438,PRJNA414340,REPAIRv1,human ADAR2,ADAR,control,1
+SRR8582445,PRJNA414340,REPAIRv1,human ADAR2,ADAR,treated,1

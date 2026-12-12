@@ -1,0 +1,22 @@
+# pip equivalent of environment.yml, for a plain virtualenv:
+#
+#   python3.11 -m venv .venv && source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# The pipeline also needs the SRA Toolkit, STAR and samtools on PATH; those are
+# not pip packages. See docs/reproduction.md.
+
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+pyarrow==23.0.0
+
+torch==2.8.0
+fair-esm==2.0.0
+rna-fm==0.2.2
+
+ViennaRNA==2.7.2
+pysam==0.24.0
+
+pytest==8.4.2

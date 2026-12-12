@@ -1,0 +1,33 @@
+# Generated data and results. Nothing produced by a run belongs in the repo.
+data/
+results/
+examples/demo_universe/
+*.parquet
+*.npy
+*.npz
+*.bam
+*.bai
+*.fastq
+*.fastq.gz
+*.fa
+*.fa.fai
+reference/
+
+# Model parameters
+*.pt
+*.pth
+*.ckpt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# conda scratch files
+condaenv.*

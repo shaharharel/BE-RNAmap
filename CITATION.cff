@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the paper."
+title: "BE-RNAmap"
+abstract: >-
+  Predicting guide-independent RNA off-target susceptibility of base editors
+  from sequence and predicted secondary structure.
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/shaharharel/BE-RNAmap"
+authors:
+  - family-names: Harel
+    given-names: Shahar
+    email: shahar.harel@biu.ac.il
+    orcid: "https://orcid.org/0000-0001-8175-5031"
+    affiliation: "Department of Computer Science, Bar-Ilan University"
+  - family-names: Berlin
+    given-names: Elizabeth
+    affiliation: "Mina and Everard Goodman Faculty of Life Sciences, Bar-Ilan University"
+  - family-names: Shmuel-Eidelman
+    given-names: Michelle
+    affiliation: "Mina and Everard Goodman Faculty of Life Sciences, Bar-Ilan University"
+  - family-names: Chechik
+    given-names: Gal
+    affiliation: "Department of Computer Science, Bar-Ilan University"
+  - family-names: Levanon
+    given-names: Erez Y.
+    affiliation: "Mina and Everard Goodman Faculty of Life Sciences, Bar-Ilan University"
+preferred-citation:
+  type: article
+  title: "Learning the RNA Off-Target Landscape of Base Editors"
+  year: 2026
+  authors:
+    - family-names: Harel
+      given-names: Shahar
+    - family-names: Berlin
+      given-names: Elizabeth
+    - family-names: Shmuel-Eidelman
+      given-names: Michelle
+    - family-names: Chechik
+      given-names: Gal
+    - family-names: Levanon
+      given-names: Erez Y.
+references:
+  - type: data
+    title: >-
+      Research data accompanying "Learning the RNA Off-Target Landscape of
+      Base Editors"
+    doi: "10.5281/zenodo.25137527"
+    year: 2026
+    authors:
+      - family-names: Harel
+        given-names: Shahar
