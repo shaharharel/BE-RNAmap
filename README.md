@@ -27,7 +27,10 @@ sees is one their own run produced.
 berrnamap/     model, features, training protocol, panel metric
 pipeline/      six stages from raw reads to model inputs, plus sample sheets
 train/         training and out-of-fold evaluation
-analysis/      the reported statistics
+analysis/      the reported statistics, the deposit's builder and validator,
+               the robustness producers and the external comparison
+figures/       the producers behind the figures in the paper
+reproduce/     the harness that diffs regenerated numbers against the paper
 examples/      a runnable walkthrough on a small simulated universe
 docs/          reproduction, data sources, limitations
 tests/         unit and end-to-end tests
@@ -60,6 +63,11 @@ it costs roughly a terabyte of disk, a CUDA GPU and days for the full corpus.
 
 No results file is committed here, so nothing you see from this repository was
 read out of a stored answer.
+
+Not every analysis in the paper is here. `figures/README.md`,
+`reproduce/README.md` and `analysis/robustness/README.md` each state what their
+part covers and what it needs to run, and `docs/limitations.md` records what
+cannot be reproduced at all.
 
 ## Install
 
