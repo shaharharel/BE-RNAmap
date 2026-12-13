@@ -20,3 +20,7 @@ ViennaRNA==2.7.2
 pysam==0.24.0
 
 pytest==8.4.2
+
+# notebook, for examples/walkthrough.ipynb
+ipykernel==7.4.0
+jupyterlab==4.6.7

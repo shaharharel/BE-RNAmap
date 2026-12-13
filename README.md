@@ -47,7 +47,8 @@ Those are not Python packages; see [docs/reproduction.md](docs/reproduction.md).
 ## Try it in two minutes
 
 ```bash
-python examples/walkthrough.py
+python examples/walkthrough.py          # as a script
+jupyter lab examples/walkthrough.ipynb  # as a notebook
 ```
 
 This builds a small simulated universe, trains with held-out genes, and reports

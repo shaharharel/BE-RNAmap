@@ -22,6 +22,9 @@ dependencies:
   - pyarrow=23.0.0
   # testing
   - pytest=8.*
+  # notebook, for examples/walkthrough.ipynb
+  - ipykernel=7.*
+  - jupyterlab=4.*
   - pip:
       # model
       - torch==2.8.0
