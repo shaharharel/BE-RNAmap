@@ -20,6 +20,9 @@ dependencies:
   - scipy=1.17.1
   - scikit-learn=1.8.0
   - pyarrow=23.0.0
+  # Figure rendering. Pinned to the version that produced the published PDFs, so
+  # a rebuilt figure can be compared with the one in the paper.
+  - matplotlib-base=3.10.8
   # The model. From conda-forge, not pip: pip's torch bundles its own libomp,
   # and with conda's llvm-openmp already present two OpenMP runtimes load into
   # one process, which aborts on `import torch` (OMP Error #15).
