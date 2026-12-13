@@ -147,7 +147,7 @@ print(f"Coverage alone would give {top.coverage_enrichment:.2f}x.")
 # * `docs/reproduction.md` runs this on measured data, from SRA accessions.
 # * `pipeline/` holds the six stages that turn reads into a universe.
 # * `train/run_oof.py` is this notebook as a command-line tool.
-# * `analysis/` computes the gene-level and consequence statistics.
+# * `analysis/` aggregates per-position scores to genes and scores hotspot recovery.
 #
 # A caution on this notebook specifically: the universe is simulated from a
 # motif rule, so it shows that the machinery works, not how well the model

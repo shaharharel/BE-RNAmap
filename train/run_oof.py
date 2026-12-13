@@ -31,6 +31,8 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from berrnamap.io import Universe  # noqa: E402
+from berrnamap.baselines import BASELINE_ARMS  # noqa: E402
+from berrnamap.baselines import fit_oof as fit_baselines  # noqa: E402
 from berrnamap.model import ARMS  # noqa: E402
 from berrnamap.panel import panel_enrichment  # noqa: E402
 from berrnamap.train import (  # noqa: E402
@@ -46,7 +48,9 @@ def main():
     ap.add_argument("--features", required=True, type=Path,
                     help="shard directory from pipeline/06_featurize.py")
     ap.add_argument("--out-dir", required=True, type=Path)
-    ap.add_argument("--arm", default="berrnamap", choices=list(ARMS))
+    ap.add_argument("--arm", default="berrnamap", choices=list(ARMS) + list(BASELINE_ARMS),
+                    help="a neural arm, or one of the model-free baselines "
+                         "kmer and pwm, which need neither a GPU nor RNA-FM")
     ap.add_argument("--loss", default="logmse", choices=["logmse", "focal"],
                     help="logmse for TadA and APOBEC editors, focal for ADAR")
     ap.add_argument("--device", default="cpu")
@@ -71,22 +75,35 @@ def main():
     if edited.sum() == 0:
         raise SystemExit(f"no position exceeds the {EDIT_THRESHOLD} edited "
                          f"threshold; the folds cannot be stratified")
-    log.info("arm=%s loss=%s device=%s epochs=%d batch=%d cap=%d seed=%d",
-             args.arm, args.loss, args.device, args.epochs, args.batch_size,
-             args.train_cap, args.seed)
+    if args.arm in BASELINE_ARMS:
+        log.info("arm=%s (model-free baseline, fitted out of fold) seed=%d",
+                 args.arm, args.seed)
+    else:
+        log.info("arm=%s loss=%s device=%s epochs=%d batch=%d cap=%d seed=%d",
+                 args.arm, args.loss, args.device, args.epochs, args.batch_size,
+                 args.train_cap, args.seed)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     started = time.time()
-    oof = fit_oof(
-        args.arm, universe.inputs_for(args.arm), target, genes,
-        loss=args.loss, edited=edited,
-        ckpt_dir=str(args.out_dir) if args.save_checkpoints else None,
-        seed=args.seed, epochs=args.epochs, batch_size=args.batch_size,
-        train_cap=args.train_cap, device=args.device,
-        progress=lambda f, n_tr, n_te: log.info(
-            "  fold %d trained on %d, scored %d", f, n_tr, n_te),
-    )
-    log.info("training finished in %.0fs", time.time() - started)
+    if args.arm in BASELINE_ARMS:
+        if args.save_checkpoints:
+            raise SystemExit(f"--save-checkpoints does not apply to {args.arm}: "
+                             "the baselines are tabulated, not trained")
+        log.info("fitting the %s baseline out of fold (no network, no GPU)", args.arm)
+        kmer_oof, pwm_oof = fit_baselines(universe.motif, target, genes)
+        oof = kmer_oof if args.arm == "kmer" else pwm_oof
+        log.info("baseline fitted in %.0fs", time.time() - started)
+    else:
+        oof = fit_oof(
+            args.arm, universe.inputs_for(args.arm), target, genes,
+            loss=args.loss, edited=edited,
+            ckpt_dir=str(args.out_dir) if args.save_checkpoints else None,
+            seed=args.seed, epochs=args.epochs, batch_size=args.batch_size,
+            train_cap=args.train_cap, device=args.device,
+            progress=lambda f, n_tr, n_te: log.info(
+                "  fold %d trained on %d, scored %d", f, n_tr, n_te),
+        )
+        log.info("training finished in %.0fs", time.time() - started)
 
     preds = universe.meta[["gene", "chrom", "pos", "cov_t", "ed_t"]].copy()
     preds["pred"] = oof
@@ -95,11 +112,13 @@ def main():
     enrichment = panel_enrichment(preds, "pred", seed=args.seed)
     enrichment.to_csv(args.out_dir / "panel_enrichment.csv", index=False)
 
-    json.dump({"arm": args.arm, "loss": args.loss, "seed": args.seed,
-               "epochs": args.epochs, "batch_size": args.batch_size,
-               "train_cap": args.train_cap, "n_positions": int(len(universe)),
-               "n_genes": int(len(set(genes))), "features": str(args.features)},
-              open(args.out_dir / "run_config.json", "w"), indent=2)
+    config = {"arm": args.arm, "seed": args.seed,
+              "n_positions": int(len(universe)),
+              "n_genes": int(len(set(genes))), "features": str(args.features)}
+    if args.arm not in BASELINE_ARMS:
+        config.update({"loss": args.loss, "epochs": args.epochs,
+                       "batch_size": args.batch_size, "train_cap": args.train_cap})
+    json.dump(config, open(args.out_dir / "run_config.json", "w"), indent=2)
 
     log.info("wrote %s", args.out_dir)
     with pd.option_context("display.width", 200):

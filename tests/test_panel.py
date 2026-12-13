@@ -110,3 +110,46 @@ def test_gene_index_aggregates_within_gene():
     assert out.loc["A", "index"] == pytest.approx(100 * 4 / 200)
     assert out.loc["B", "index"] == pytest.approx(100 * 5 / 50)
     assert out.loc["A", "n_positions"] == 2
+
+
+def test_panel_size_truncates_exactly_as_the_published_protocol_does():
+    """Regression guard for the selection rule.
+
+    The published code takes int(fraction * n). Rounding instead selects one
+    extra position whenever the product's fractional part is at least a half,
+    which happens for about half of all universe sizes and shifts every
+    enrichment that gets reported. This test pins the rule itself.
+    """
+    rng = np.random.default_rng(0)
+    for _ in range(300):
+        n = int(rng.integers(50, 20000))
+        score = rng.random(n)
+        for fraction in (0.001, 0.005, 0.01, 0.05, 0.10, 0.20):
+            expected = max(1, int(fraction * n))
+            assert top_fraction_mask(score, fraction).sum() == expected
+
+
+def test_enrichment_matches_the_published_formula_exactly():
+    """End-to-end equivalence with the research implementation of `enrich`."""
+    def published(pred, rate, cov, fraction):
+        edited = rate * cov
+        global_index = 100 * edited.sum() / max(cov.sum(), 1e-9)
+        order = np.argsort(-pred)
+        top = order[:max(1, int(fraction * len(pred)))]
+        index = 100 * edited[top].sum() / max(cov[top].sum(), 1e-9)
+        return index / max(global_index, 1e-9)
+
+    rng = np.random.default_rng(1)
+    worst = 0.0
+    for _ in range(100):
+        n = int(rng.integers(500, 20000))
+        pred = rng.random(n)
+        rate = rng.beta(0.3, 20, n)
+        cov = rng.integers(1, 500, n).astype(float)
+        edited = rate * cov
+        total = editing_index(edited, cov)
+        for fraction in (0.001, 0.005, 0.01, 0.05, 0.10, 0.20):
+            mask = top_fraction_mask(pred, fraction)
+            mine = editing_index(edited[mask], cov[mask]) / total
+            worst = max(worst, abs(published(pred, rate, cov, fraction) - mine))
+    assert worst < 1e-12, worst

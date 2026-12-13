@@ -20,14 +20,16 @@ dependencies:
   - scipy=1.17.1
   - scikit-learn=1.8.0
   - pyarrow=23.0.0
+  # The model. From conda-forge, not pip: pip's torch bundles its own libomp,
+  # and with conda's llvm-openmp already present two OpenMP runtimes load into
+  # one process, which aborts on `import torch` (OMP Error #15).
+  - pytorch=2.8.0
   # testing
   - pytest=8.*
   # notebook, for examples/walkthrough.ipynb
   - ipykernel=7.*
   - jupyterlab=4.*
   - pip:
-      # model
-      - torch==2.8.0
       # RNA-FM sequence encoder, imported as `fm`; needed for the full model
       - fair-esm==2.0.0
       - rna-fm==0.2.2

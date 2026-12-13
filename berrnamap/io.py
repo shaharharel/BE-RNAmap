@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-from .features import CONTACT_SIZE, HAND_DIM, unpack_contacts
+from .features import CONTACT_SIZE, HAND_DIM, MOTIF_DIM, unpack_contacts
 
 RNAFM_DIM = 2560
 
@@ -79,6 +79,15 @@ class Universe:
     @property
     def target(self):
         return self.meta.target.to_numpy(np.float32)
+
+    @property
+    def motif(self):
+        """The 84-column one-hot of the central +/-10 bases.
+
+        The same block the motif arm consumes, exposed on its own because the
+        k-mer and PWM baselines read sequence directly and need no genome.
+        """
+        return self.hand[:, :MOTIF_DIM]
 
     def contacts(self, index):
         """Unpack contact maps for the given rows."""

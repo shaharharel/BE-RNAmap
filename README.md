@@ -44,6 +44,11 @@ pytest -m "not slow"
 The pipeline additionally needs the SRA Toolkit, STAR and samtools on `PATH`.
 Those are not Python packages; see [docs/reproduction.md](docs/reproduction.md).
 
+Tested on macOS 15 (arm64) with Python 3.11. The dependencies are all available
+for Linux x86-64 and nothing here is platform-specific, but that combination has
+not been exercised, and Windows has not been tried at all. STAR in particular is
+awkward on Windows; use WSL there.
+
 ## Try it in two minutes
 
 ```bash
@@ -104,8 +109,23 @@ The blocks are four pooled RNA-FM vectors of the 201-nt window, a convolutional
 summary of the 51x51 ViennaRNA contact map, and 93 hand features (the central
 one-hot motif and nine loop-geometry descriptors).
 
-Three single-modality arms, `motif`, `rnafm` and `struct`, train under the same
-protocol and are what the modality ablation compares against.
+### Comparison arms
+
+Pass any of these to `--arm`. All six share the rows, the gene-grouped folds and
+the metric, so a difference between them is a difference in method.
+
+| Arm | What it sees | Fitted by |
+|---|---|---|
+| `berrnamap` | all three blocks | training |
+| `rnafm` | the RNA-FM vector of the edited base | training |
+| `struct` | contact map and loop geometry | training |
+| `motif` | the central one-hot window | training |
+| `kmer` | mean rate of the central pentanucleotide | tabulation |
+| `pwm` | per-position log-odds over the window | tabulation |
+
+`kmer` and `pwm` are model-free: no network, no GPU, no RNA-FM, and they finish
+in seconds. They are the floor the model has to clear, and for the APOBEC
+editors `kmer` is a demanding one.
 
 ## Trained parameters
 
@@ -113,9 +133,36 @@ Not distributed with this release. `train/run_oof.py --save-checkpoints` writes
 per-fold parameters, and `berrnamap.train.infer_oof` reloads them to regenerate
 predictions without retraining.
 
+Modules were renamed for readability in this release, so parameters written by
+the original research code use different names for the same tensors. The
+architecture is unchanged, and `berrnamap.checkpoints.load_checkpoint` reads
+either naming:
+
+```python
+from berrnamap.checkpoints import load_checkpoint
+model = load_checkpoint("fold0.pt", arm="berrnamap", device="cpu")
+```
+
+The translation is nominal: no tensor is reshaped, reordered or rescaled, and a
+checkpoint that does not translate completely raises rather than loading in
+part, which would leave layers randomly initialised and quietly give wrong
+predictions. `tests/test_checkpoints.py` asserts that a translated checkpoint
+reproduces the original model's outputs exactly.
+
 ## License and citation
 
-MIT, see [LICENSE](LICENSE). Citation metadata is in
+MIT, see [LICENSE](LICENSE), which covers this repository's own code.
+
+Dependencies keep their own terms. PyTorch is BSD-3; STAR, samtools, pysam,
+RNA-FM and fair-esm are MIT or BSD; the SRA Toolkit is US Government work in the
+public domain. **ViennaRNA is the exception**: it carries a custom licence that
+is free for academic use but is not OSI-approved and restricts redistribution.
+It is a required dependency of every feature build. Commercial users should read
+its terms before relying on this pipeline. COSMIC and OncoKB, used only by the
+optional annotation analyses, require their own registration and are not
+redistributed here; see [docs/data_sources.md](docs/data_sources.md).
+
+Citation metadata is in
 [CITATION.cff](CITATION.cff). Please cite the paper and, if you use the
 deposited aggregate results, the Zenodo record.
 

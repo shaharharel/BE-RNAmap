@@ -37,7 +37,10 @@ def editing_index(edited, coverage) -> float:
 def top_fraction_mask(score, fraction: float) -> np.ndarray:
     """Boolean mask of the top ``fraction`` of rows by descending score."""
     n = len(score)
-    k = max(1, int(round(fraction * n)))
+    # Truncate, do not round. The published protocol takes int(fraction * n), so
+    # rounding would select one extra position roughly half the time and shift
+    # every reported enrichment. See tests/test_panel.py for the equivalence test.
+    k = max(1, int(fraction * n))
     order = np.argsort(-np.asarray(score), kind="stable")[:k]
     mask = np.zeros(n, bool)
     mask[order] = True

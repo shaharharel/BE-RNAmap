@@ -10,6 +10,31 @@ construct uses, and their assignment to treated or control, are in
 `pipeline/sample_sheets/`. `datasets.csv` lists the fourteen reported
 constructs.
 
+### How the sheets were established
+
+Five of the nine sheets were carried over from the analysis that produced the
+published results. The remaining four were reconstructed for this release from
+SRA run metadata and GEO sample titles, because no sheet for them survived in a
+form that could be published:
+
+| BioProject | Basis | Strength |
+|---|---|---|
+| PRJNA1086170 | GEO titles `ABE8e_rep1-3` against `NC_rep1-3` | Named one-to-one, 3 of 3 |
+| PRJNA1393754 | `MCP-ADAR1d NT` against `SYFP2_1` | Named one-to-one, 1 of 1 |
+| PRJNA414340 | `REPAIRv1 non-targeting Biorep1` against `EGFP ctrl Biorep1` | Named one-to-one, 1 of 1 |
+| PRJNA1112529 | Condition inferred from titles; 3 treated against 4 control | Consistent, but not a one-to-one name match |
+
+As a check on the whole corpus rather than on any one sheet, the sheets
+reproduce the reported library arithmetic exactly: 52 treated and 43 distinct
+untreated libraries, 95 runs, and 118 rows once controls shared between
+constructs are counted per construct. `tests/test_datasets.py` asserts this,
+along with invariants such as no run appearing as both treated and control.
+
+Counts agreeing does not by itself prove every individual assignment, and for
+PRJNA1112529 the title evidence is weaker than for the other three. Anyone
+rebuilding that construct should confirm the assignment against the BioProject
+before relying on it.
+
 | BioProject | Constructs | Deaminase class |
 |---|---|---|
 | PRJNA498063 | BE3 | CBE |

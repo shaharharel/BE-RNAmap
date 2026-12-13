@@ -86,6 +86,12 @@ python pipeline/06_featurize.py --labels data/labels/$CONSTRUCT.masked.parquet \
 
 python train/run_oof.py --features data/features/$CONSTRUCT \
     --arm berrnamap --loss focal --out-dir results/$CONSTRUCT --device cuda
+
+# the two model-free baselines, for comparison: seconds, CPU, no RNA-FM needed
+python train/run_oof.py --features out/uni_$CONSTRUCT \
+    --arm kmer --out-dir results/${CONSTRUCT}_kmer
+python train/run_oof.py --features out/uni_$CONSTRUCT \
+    --arm pwm --out-dir results/${CONSTRUCT}_pwm
 ```
 
 Every stage is resumable: finished outputs are skipped, so an interrupted run
