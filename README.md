@@ -29,17 +29,14 @@ pipeline/      six stages from raw reads to model inputs, plus sample sheets
 train/         training and out-of-fold evaluation
 analysis/      the reported statistics
 examples/      a runnable walkthrough on a small simulated universe
-docs/          coverage, reproduction, data sources, limitations
+docs/          reproduction, data sources, limitations
 tests/         unit and end-to-end tests
 ```
 
 ## What this covers
 
 This repository is the method: public accessions to a ranked susceptibility
-panel. It is not every analysis in the paper. Five of fifteen supplementary
-tables and two of eight main figures have their code here;
-[docs/coverage.md](docs/coverage.md) is a per-figure, per-table matrix of what is
-present, what is deposited and what has actually been verified.
+panel. It is not every analysis in the paper.
 
 Aggregate results behind the figures and tables are deposited separately at
 Zenodo, [doi:10.5281/zenodo.25137527](https://doi.org/10.5281/zenodo.25137527),
