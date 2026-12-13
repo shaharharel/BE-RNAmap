@@ -12,7 +12,6 @@ python figures/fig_abl14.py
 
 | Script | Figure |
 |---|---|
-| `fig1_schematic.py` | Figure 1 |
 | `fig2_enrichment.py` | Figure 2 |
 | `fig3_ladder.py` | Figure 3 |
 | `fig_recurrence_hero.py` | Figure 4 |
@@ -21,12 +20,23 @@ python figures/fig_abl14.py
 | `fig7_options.py` | Figure 7 |
 | `fig_abl14.py` | Figure 8 |
 | `build_motif_figure.py` | Supplementary Figure S1 |
-| `plot_architecture.py` | Supplementary Figure S2 |
 | `fig_s3.py` | Supplementary Figure S3 |
 | `fig_s4.py` | Supplementary Figure S4 |
 
 `figstyle.py`, `abl_common.py`, `fig_ablation_main.py`, `construct_filter.py`
 and `fig_deliverable_constructs.py` are shared by several of them.
+
+Figure 1 and Supplementary Figure S2 are not here. Both are conceptual
+schematics with no underlying data: they illustrate the workflow and the model
+architecture rather than plotting a result, and neither is produced by code.
+The deposit records them the same way, so `berrnamap.aggregates` raises
+`conceptual_no_underlying_data` for them:
+
+```python
+agg.status("Figure 1")                   # 'conceptual_no_underlying_data'
+agg.status("Supplementary Figure S2")    # 'conceptual_no_underlying_data'
+agg.figure(1)                            # raises KeyError, naming that status
+```
 
 `fig_s3.py` reads the per-epoch curve JSONs from `--curves`; `fig_s4.py` reads
 the similarity bins from `--rnafm` and, for the second panel, `--kmer`. Both
