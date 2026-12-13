@@ -14,9 +14,7 @@ supplement's LaTeX:
                                           --supplement path/to/supplementary.tex
 
 The Figure 3 section checks that the deposited transfer summary carries all
-nine group-and-metric rows with no empty cells. It does not recompute the
-medians: the original script loaded three figure artifacts here and never used
-them, and those loads are dropped rather than carried, which changes no check.
+nine group-and-metric rows with no empty cells; it does not recompute the medians.
 
 Exit status is 0 when every check passes and 1 otherwise.
 """

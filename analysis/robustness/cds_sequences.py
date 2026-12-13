@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""nn_1_cds.py -- extract the canonical CDS sequence of every gene in the two development universes.
+"""cds_sequences.py -- extract the canonical CDS sequence of every gene in the two development universes.
 
 Step 1 of the nearest-training-gene similarity analysis. Reads canonical_coding_exons.csv (the same
 longest-isoform CDS definition the labels use), concatenates each gene's exons in transcript order,

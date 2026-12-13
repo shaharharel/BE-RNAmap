@@ -5,9 +5,9 @@ sequence and predicted secondary structure.
 
 Base editors deaminate RNA at positions they were never aimed at. The editing is
 stochastic and spread over thousands of weakly edited positions, so per-site
-variant calling misses most of it. BE-RNAmap predicts, for every covered coding
-position, how susceptible it is, and ranks positions into panels whose editing
-index can be measured directly.
+variant calling misses most of it. BE-RNAmap scores every covered coding
+position and ranks positions into panels whose editing index can be measured
+directly.
 
 This repository accompanies:
 
@@ -15,58 +15,6 @@ This repository accompanies:
 > *Learning the RNA Off-Target Landscape of Base Editors.*
 
 Research data: [10.5281/zenodo.25137527](https://doi.org/10.5281/zenodo.25137527)
-
-## What is here
-
-Everything needed to go from public sequencing accessions to the paper's
-results: the processing pipeline, the model, the training protocol and the
-evaluation. Nothing is read from a stored results file, so every number a user
-sees is one their own run produced.
-
-```
-berrnamap/     model, features, training protocol, panel metric
-pipeline/      six stages from raw reads to model inputs, plus sample sheets
-train/         training and out-of-fold evaluation
-analysis/      the reported statistics, the deposit's builder and validator,
-               the robustness producers and the external comparison
-figures/       the producers behind the figures in the paper
-reproduce/     the harness that diffs regenerated numbers against the paper
-examples/      a runnable walkthrough on a small simulated universe
-docs/          reproduction, data sources, limitations
-tests/         unit and end-to-end tests
-```
-
-## Three ways to use this
-
-These answer different questions and cost different amounts. They are not
-interchangeable, and only the third is reproduction.
-
-**1. Run the software.** `examples/walkthrough.py` builds a small simulated
-universe, trains on it and reports panel enrichment. Two minutes, no genome, no
-GPU. It shows that the implementation works. It says nothing about how well the
-model predicts real editing, because the labels are simulated.
-
-**2. Read the published numbers.** The aggregate results behind the figures and
-tables are deposited at Zenodo,
-[doi:10.5281/zenodo.25137527](https://doi.org/10.5281/zenodo.25137527), CC BY
-4.0. `berrnamap.aggregates` fetches that archive and returns any deposited
-figure or table as a data frame. This gives machine-readable access to the
-reported values and lets a table be rebuilt in another format. It is not
-recomputation: the deposited values are a checked transcription of the
-manuscript's own tables, so agreement with the paper is by construction, not
-evidence.
-
-**3. Reproduce the results.** Run the pipeline on the public accessions and
-train, as under *Reproduce the paper* below. This recomputes the numbers from
-the sequencing data. It is the only one of the three that tests the result, and
-it costs roughly a terabyte of disk, a CUDA GPU and days for the full corpus.
-
-No results file is committed here, so nothing you see from this repository was
-read out of a stored answer.
-
-`figures/README.md`, `reproduce/README.md` and
-`analysis/robustness/README.md` each describe what their part covers and what it
-needs to run.
 
 ## Install
 
@@ -76,32 +24,28 @@ conda activate be-rnamap
 pytest -m "not slow"
 ```
 
-The pipeline additionally needs the SRA Toolkit, STAR and samtools on `PATH`.
-Those are not Python packages; see [docs/reproduction.md](docs/reproduction.md).
+The pipeline additionally needs the SRA Toolkit, STAR and samtools on `PATH`;
+see [docs/reproduction.md](docs/reproduction.md).
 
-Tested platforms, both resolving to the same dependency versions and both
-passing the full suite:
+Tested on macOS 15 (arm64) and Debian 13 (x86-64), Python 3.11, both resolving
+to the same dependency versions and passing the full suite. Windows is
+untested; use WSL.
 
-| Platform | Python | Result |
-|---|---|---|
-| macOS 15, arm64 | 3.11.18 | 172 passed |
-| Debian 13, x86-64 (container) | 3.11.18 | 172 passed |
-
-Windows has not been tried. STAR is awkward there in any case; use WSL.
-
-## Try it in two minutes
+## Quick start
 
 ```bash
 python examples/walkthrough.py          # as a script
 jupyter lab examples/walkthrough.ipynb  # as a notebook
 ```
 
-This builds a small simulated universe, trains with held-out genes, and reports
-panel enrichment against coverage and random controls. It needs no genome and
-no GPU. The universe is simulated, so it demonstrates that the machinery works,
-not how well the model performs.
+Builds a small simulated universe, trains with held-out genes and reports panel
+enrichment against coverage and random controls. Two minutes, no genome, no GPU.
+The labels are simulated, so this exercises the implementation rather than
+measuring predictive performance.
 
-## Reproduce the paper
+## Usage
+
+### Reproduce the paper
 
 ```bash
 pipeline/fetch_reference.sh reference
@@ -126,20 +70,31 @@ python train/run_oof.py         --features data/features/REPAIRv1 \
 ```
 
 Fourteen constructs across nine BioProjects are covered;
-`pipeline/sample_sheets/datasets.csv` lists them. This is a serious computation:
-roughly a terabyte of disk, a CUDA GPU for the RNA-FM and training steps, and
-days rather than hours for the full corpus. A single small construct such as
-REPAIRv1 is far cheaper and is the right place to start.
+`pipeline/sample_sheets/datasets.csv` lists them. The full corpus needs roughly
+a terabyte of disk, a CUDA GPU for the RNA-FM and training steps, and days
+rather than hours. A single small construct such as REPAIRv1 is a much cheaper
+starting point.
 
-## Train on your own editor
+### Train on your own editor
 
 Add a sample sheet in `pipeline/sample_sheets/` with the same columns as the
 existing ones, assigning each run to `treated` or `control`, then run the same
 six stages with your project and construct names. Nothing in the model is
-specific to the editors in the paper; it reads sequence and structure around a
-candidate base. Use `--loss logmse` for TadA and APOBEC editors and
-`--loss focal` for ADAR editors, for the reason given in
-[docs/limitations.md](docs/limitations.md).
+specific to the editors in the paper. Use `--loss logmse` for TadA and APOBEC
+editors and `--loss focal` for ADAR editors.
+
+### Read the published values
+
+```python
+from berrnamap.aggregates import Aggregates
+agg = Aggregates.fetch()
+agg.table(5)     # Supplementary Table S5
+agg.figure(2)    # the values behind Figure 2
+```
+
+Fetches the Zenodo archive and returns any deposited figure or table as a data
+frame. These are the values as reported; recomputing them means running the
+pipeline above.
 
 ## Model
 
@@ -147,12 +102,15 @@ Six tokens, one per input block, plus a learned CLS token, through two
 transformer layers of width 128 with four heads; the prediction is read off CLS.
 The blocks are four pooled RNA-FM vectors of the 201-nt window, a convolutional
 summary of the 51x51 ViennaRNA contact map, and 93 hand features (the central
-one-hot motif and nine loop-geometry descriptors).
+one-hot motif and nine loop-geometry descriptors). 391,169 parameters.
+
+Training uses `StratifiedGroupKFold(5)` grouped by gene, AdamW at lr 2e-3, 20
+epochs, batch 8192.
 
 ### Comparison arms
 
 Pass any of these to `--arm`. All six share the rows, the gene-grouped folds and
-the metric, so a difference between them is a difference in method.
+the metric.
 
 | Arm | What it sees | Fitted by |
 |---|---|---|
@@ -163,48 +121,66 @@ the metric, so a difference between them is a difference in method.
 | `kmer` | mean rate of the central pentanucleotide | tabulation |
 | `pwm` | per-position log-odds over the window | tabulation |
 
-`kmer` and `pwm` are model-free: no network, no GPU, no RNA-FM, and they finish
-in seconds. They are the floor the model has to clear, and for the APOBEC
-editors `kmer` is a demanding one.
+`kmer` and `pwm` need no network, no GPU and no RNA-FM, and finish in seconds.
 
-## Trained parameters
+### Trained parameters
 
 Not distributed with this release. `train/run_oof.py --save-checkpoints` writes
 per-fold parameters, and `berrnamap.train.infer_oof` reloads them to regenerate
 predictions without retraining.
 
-Modules were renamed for readability in this release, so parameters written by
-the original research code use different names for the same tensors. The
-architecture is unchanged, and `berrnamap.checkpoints.load_checkpoint` reads
-either naming:
+Parameters written by the original research code use different tensor names for
+the same architecture. `berrnamap.checkpoints.load_checkpoint` reads either
+naming, reshaping and rescaling nothing, and raises rather than loading in part:
 
 ```python
 from berrnamap.checkpoints import load_checkpoint
 model = load_checkpoint("fold0.pt", arm="berrnamap", device="cpu")
 ```
 
-The translation is nominal: no tensor is reshaped, reordered or rescaled, and a
-checkpoint that does not translate completely raises rather than loading in
-part, which would leave layers randomly initialised and quietly give wrong
-predictions. `tests/test_checkpoints.py` asserts that a translated checkpoint
-reproduces the original model's outputs exactly.
+## Repository layout
+
+```
+berrnamap/     model, features, training protocol, panel metric
+pipeline/      six stages from raw reads to model inputs, plus sample sheets
+train/         training and out-of-fold evaluation
+analysis/      reported statistics, supplementary-table producers,
+               robustness analyses, external comparison, deposit tooling
+figures/       the producers behind the figures in the paper
+reproduce/     diffs regenerated numbers against the manuscript
+examples/      a runnable walkthrough on a small simulated universe
+docs/          reproduction, data sources, limitations
+tests/         unit and end-to-end tests
+```
+
+No results file, checkpoint or figure is committed. `analysis/`, `figures/` and
+`reproduce/` read inputs you produce with the pipeline; each directory's README
+lists what it needs.
+
+## Limitations
+
+Summarised in [docs/limitations.md](docs/limitations.md). In brief: the model
+ranks positions rather than estimating editing rates; ADAR outputs are
+propensities, not calibrated probabilities; coverage is a confounder and every
+panel is reported next to a coverage-ranked control; the scored universe is the
+CDS of the longest isoform; structure is predicted, not measured; and
+reproduction from raw reads is close but not bit-exact, because aligner and
+reference versions shift the alignments.
 
 ## License and citation
 
-MIT, see [LICENSE](LICENSE), which covers this repository's own code.
+MIT, see [LICENSE](LICENSE), for this repository's own code.
 
 Dependencies keep their own terms. PyTorch is BSD-3; STAR, samtools, pysam,
 RNA-FM and fair-esm are MIT or BSD; the SRA Toolkit is US Government work in the
-public domain. **ViennaRNA is the exception**: it carries a custom licence that
-is free for academic use but is not OSI-approved and restricts redistribution.
-It is a required dependency of every feature build. Commercial users should read
-its terms before relying on this pipeline. COSMIC and OncoKB, used only by the
-optional annotation analyses, require their own registration and are not
-redistributed here; see [docs/data_sources.md](docs/data_sources.md).
+public domain. **ViennaRNA is the exception**: its licence is free for academic
+use but is not OSI-approved and restricts redistribution, and it is required by
+every feature build. Commercial users should read its terms. COSMIC and OncoKB
+require their own registration and are not redistributed here; see
+[docs/data_sources.md](docs/data_sources.md).
 
-Citation metadata is in
-[CITATION.cff](CITATION.cff). Please cite the paper and, if you use the
-deposited aggregate results, the Zenodo record.
+Citation metadata is in [CITATION.cff](CITATION.cff). Please cite the paper
+and, if you use the deposited aggregate results, the Zenodo record.
 
 ## Contact
 

@@ -1,25 +1,14 @@
-"""transfer_oof_named.py -- cross-construct transfer by the published method, on NAMED constructs.
+"""Cross-construct transfer between individually named constructs.
 
-WHY THIS EXISTS, AND WHY transfer_disjoint.py IS NOT ENOUGH.
+Each position is scored by the source construct's held-out-gene out-of-fold prediction, so the
+model that produced it never trained on that position's gene, and that prediction is evaluated
+against the target construct's independently measured editing. The evaluation is leak-free by
+fold, not positionally disjoint: a universe built by feature reuse is the intersection of the
+target's covered positions with the donor's feature store, so every position it holds is also a
+donor position. Site-disjoint transfer is possible only between independently featurised
+universes (PRJNA565401, PRJNA498063, PRJNA811343) and is run separately.
 
-The site-disjoint test is the strictly stronger evaluation, but it is IMPOSSIBLE for a target whose
-universe was built by feature reuse. Such a universe is by construction the intersection of that
-editor's covered positions with the donor's feature store, so every one of its positions is also a
-donor position: scoring ABEmax (PRJNA565401) against ABE8e (PRJNA1086170) leaves 0 of 4,692,289
-positions disjoint. That is not a bug in either analysis; it is what reuse means. Site-disjoint
-transfer is therefore available only between independently featurised universes (PRJNA565401,
-PRJNA498063, PRJNA811343), and those pairs are run separately.
-
-For the reuse-built constructs the correct test is the one the manuscript already uses, applied to
-the right pairs. Each position is scored by the SOURCE study's held-out-gene out-of-fold prediction,
-so the model that produced it never trained on that position's gene, and that prediction is then
-evaluated against the TARGET construct's independently measured editing. This is leak-free by fold.
-What it is not is positionally disjoint, and we say so rather than implying otherwise.
-
-The defect this fixes is construct identity. The published pairs score ABEmax against PRJNA660634,
-a pool that CONTAINS ABEmax, and BE3 against PRJNA603291, a pool that contains BE3, so both measure
-reproducibility. Every target here is a separately processed, individually named arm that does not
-contain the source construct.
+Every target here is a separately processed arm that does not contain the source construct.
 
 Reported per pair: transfer AUROC, the coverage-only AUROC floor on the identical positions, the
 target's own in-distribution OOF AUROC as a ceiling, and the transferred panel enrichment with the

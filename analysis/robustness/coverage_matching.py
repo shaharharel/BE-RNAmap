@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""nn_4_covmatch.py -- the control the similarity stratification needs.
+"""Coverage matching for the similarity stratification.
 
-THE CONFOUNDER. In nn_2_strat the least-similar quintile is also the DEEPEST covered (ABEmax
-median 177x against 68x, BE3 1068x against 496x). Deeper coverage means a less noisy measured
-rate, hence an easier label, so "performance is as good in the least-similar bin" could be a
-coverage artifact rather than evidence of generalisation.
+The least-similar quintile is also the deepest covered (ABEmax median 177x against 68x, BE3 1068x
+against 496x), and deeper coverage gives a less noisy measured rate and so an easier label. Equal
+performance in the least-similar bin could therefore be a coverage artifact rather than
+generalisation.
 
-WHAT THIS DOES. It compares similarity bins at MATCHED coverage: positions are split into global
+Similarity bins are compared at matched coverage: positions are split into global
 coverage deciles, AUROC is computed inside every (similarity bin, coverage decile) cell, and each
 similarity bin is summarised by the unweighted mean over deciles. Coverage is then held
 approximately constant across the bins being compared, so a surviving difference cannot be
@@ -25,7 +25,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 SP = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SP)
-import nn_2_strat as S                      # helpers only; its main() is guarded
+import kmer_similarity as S                      # helpers only; its main() is guarded
 
 NBIN, NDEC, MINCELL = 5, 10, 2000
 

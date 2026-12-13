@@ -1,9 +1,7 @@
-"""Shared pieces for the ablation figure candidates (fig_abl_opt*.py).
+"""Shared pieces for the ablation figures.
 
-The arm is named ``deaminaformer`` wherever a stored artifact is indexed. That was
-the model's name while the results were produced, and the key is part of the data
-files, so renaming it here would stop the figures from reading their inputs. The
-printed labels say BE-RNAmap.
+Stored artifacts index the full model under the key ``deaminaformer``; the key is
+part of those data files and is left alone. Printed labels say BE-RNAmap.
 
 Everything here is layout agnostic: the accessors come from fig_ablation_main (same rows,
 same artifacts), and this module adds only the things every candidate needs to agree on.

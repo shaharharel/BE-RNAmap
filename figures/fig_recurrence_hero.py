@@ -3,7 +3,7 @@
 
 WHAT IT SHOWS. Six editor constructs, every one INDIVIDUALLY NAMED (no pooled arm: a pooled
 parquet sums coverage and edited counts over several constructs, so its index describes a dataset
-and not an editor, which is why PAIR_TABLE.md:187 forbids pooled arms anywhere). Three carry the
+and not an editor, so pooled arms are excluded). Three carry the
 engineered E. coli TadA deaminase and come from three independent studies, two carry an ADAR
 deaminase domain (REPAIR carries ADAR2dd-E488Q, RECODE an ADAR1 domain, so these two are NOT the
 same enzyme as each other), and one carries rat APOBEC1. Panel A is the whole-gene editing

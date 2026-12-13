@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
-"""kmer14_sweep.py -- the model-free sequence/structure floor on all FOURTEEN constructs.
+"""The model-free sequence and structure floor on all fourteen constructs.
 
-Supplementary Table S7 used to be computed on whichever per-position pools happened to be on disk
-(eleven arms, including BE3/PRJNA603291, ABEmax/PRJNA660634, ABE8e/PRJNA660634 and AncBE4max, three
-of which appear nowhere else in the manuscript, and missing every ADAR construct). This driver
-recomputes it on the fourteen-construct corpus the rest of the paper reports, on each construct's
-OWN scored universe: the germline-filtered prediction tables that Table S5 and Figure 8 are built
-from. Same rows, same germline cut, same fold assignment, so the floor and the model it is a floor
-for are directly comparable.
+Each construct is scored on its own germline-filtered universe, with the same rows, germline cut
+and fold assignment as the model it is a floor for, so the two are directly comparable.
 
 Per construct:
   trinuc / pentanuc   out-of-fold k-mer floor, enrichment of the top 0.1% over the global index.

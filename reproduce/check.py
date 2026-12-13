@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""check.py -- diff regenerated table numbers (reproduce/reproduced_tables.json) against the
-manuscript source of truth (parsed live from manuscript/sections/results.tex) and emit
-reproduce/REPRODUCE_TABLES_LEDGER.md.
+"""Diff regenerated table numbers against the manuscript and write a per-cell ledger.
+
+Targets are parsed from the manuscript itself by manuscript_targets.py.
 
 Per cell: manuscript value, reproduced value, tolerance, status:
   match           within tolerance
-  gap             outside tolerance (a real reproduction failure -- investigate)
+  gap             outside tolerance
   retrain-pending reproduced side needs a GPU retrain run (--mode retrain); not verifiable frozen
   rescore-pending needs the control-panel rescore (Table 2 control columns)
   approx          manuscript value is written approximate (e.g. "~1x"); loose band applied

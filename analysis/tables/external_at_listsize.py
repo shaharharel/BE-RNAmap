@@ -15,7 +15,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
-OUT = "/private/tmp/claude-501/-Users-shaharharel-Documents-github-edit-deaminase/531923af-b621-4a0e-b835-3f8d5d947a21/scratchpad/external_at_listsize.json"
+OUT = os.environ.get("BERNAMAP_OUT", "external_at_listsize.json")
 
 
 def recall_at_n(y, s, n):

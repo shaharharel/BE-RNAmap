@@ -1,11 +1,10 @@
 #!/usr/bin/env python
-"""epoch_curve.py -- per-epoch train/test curves for the PUBLISHED main experiment (attn2L trunk).
+"""Per-epoch train and held-out curves for the published training run.
 
-WHY THIS EXISTS. The published runs trained a fixed 20-epoch budget and saved only the final
-numbers, so there is no record of what the held-out metric was doing across epochs. We cannot
-say whether 20 was a good choice, nor what the enrichment-optimal epoch is, without this.
+The published runs used a fixed 20-epoch budget and saved only the final numbers; these curves
+show what the held-out metric does across epochs.
 
-WHAT IS HELD IDENTICAL TO THE PUBLISHED RUN. Everything that defines the fit is imported from
+Everything that defines the fit is imported from
 oof_universe_gated rather than re-implemented: the feature loader, the AttnNet trunk, the enrich()
 definition, SEED. The fold loop and the train-cap balanced subsampling are copied line for line,
 including the same np.random.default_rng(SEED) draw order, so fold membership and training rows

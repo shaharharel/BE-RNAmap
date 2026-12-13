@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""nn_11_adar.py -- the similarity stratification for the three ADAR constructs, streamed from GCS.
+"""rnafm_similarity_adar.py -- the similarity stratification for the three ADAR constructs, streamed from GCS.
 
 WHY THIS IS SEPARATE. The other eleven constructs have complete feature stores on the box. The
 three ADAR universes do not, and the disk has only ~6 GB free. But the similarity analysis needs
@@ -9,7 +9,7 @@ So each ~1 GB shard is fetched, folded into the running sum, and deleted. Peak d
 not one universe. (Training is different and genuinely does need the whole store resident, because
 it random-accesses rows across folds. That remains blocked on disk.)
 
-Everything else matches nn_10_all.py exactly: centered per-gene mean embeddings, max cosine to the
+Everything else matches rnafm_similarity.py exactly: centered per-gene mean embeddings, max cosine to the
 nearest gene in that fold's TRAINING set, canonical StratifiedGroupKFold(5, shuffle, seed 0),
 quintiles, coverage-decile matched AUROC with the coverage-only floor, and top-0.1% enrichment.
 

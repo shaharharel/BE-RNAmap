@@ -42,11 +42,8 @@ RESULTS_TEX = os.path.join(MS_SECTIONS, "results.tex")
 SUPP_TEX = os.path.join(MS_SECTIONS, "supplementary.tex")
 
 # editor block headers inside tab:panel (\multicolumn{7}{l}{\textit{ABE: global 0.493\%}})
-# tab:panel block headers. The original pattern recognised only "ABE:", "CBE:" and "RtABE:" and
-# reset the active editor to None on any other block, so the six constructs whose header carries a
-# parenthesised name -- CBE (Cas12a-BE, PRJNA603291), ABE (TadA mutants, PRJNA660634), ADAR editor
-# (RECODE), ADAR editor (REPAIR) and now the three PRJNA811343 constructs -- were never reproduced
-# at all. This pattern captures the full label so every construct in the table is a target.
+# tab:panel block headers. The full label is captured, including the parenthesised construct name
+# some headers carry, so every construct in the table is a target.
 _PANEL_HEADER = re.compile(r"\\textit\{([^:}]+?):\s*global\s*([0-9.]+)\\%")
 # Short, stable keys for the constructs the harness regenerates. Anything matched but not listed
 # here is still parsed, keyed by its cleaned label, so a new table block cannot be silently dropped.
@@ -60,8 +57,7 @@ PANEL_KEY = {
     "ABE (ABE9, PRJNA811343)": "ABE9_811343",
     "ABE (ABE9.1, PRJNA811343)": "ABE9.1_811343",
 }
-# Both environments, because the supplement's numeric tables are longtables: a pattern that
-# matched only {table} silently found none of them and the harness could not run at all.
+# Both environments: the supplement's numeric tables are longtables.
 _TABLE_ENV = re.compile(
     r"\\begin\{(table|longtable)\}.*?\\end\{\1\}", re.DOTALL)
 
@@ -133,8 +129,7 @@ def parse_panel(tex: str) -> dict:
         # (ABE/CBE/RtABE) sets the active editor; ANY OTHER editor block -- the extra universes that
         # follow in the table (CBE Cas12a-BE, ABE TadA mutants, ADAR RECODE, ADAR REPAIR), which are
         # NOT Table-2 targets -- must RESET editor to None. Otherwise their rows are attributed to the
-        # previously recognized editor, and the last such block (REPAIR: 5,655 / 4.717% / 11.43x)
-        # silently overwrites the real RtABE rows (5,313 / 0.246% / 11.94x). This was the RtABE bug.
+        # previously recognized editor, which would overwrite the rows of the last recognized one.
         if r"\multicolumn" in line and r"\textit{" in line:
             h = _PANEL_HEADER.search(line)
             if h:
@@ -150,11 +145,8 @@ def parse_panel(tex: str) -> dict:
             continue
         line = re.sub(r"\\(midrule|toprule|bottomrule)\b", "", line)
         cells = [c.strip() for c in line.split("&")]
-        # tab:panel has SIX columns (K, #sites, index, control index, enrichment, control enr.).
-        # The original parser required seven and so silently matched NO row at all, which made the
-        # whole Table 2 check vacuous: every editor parsed with an empty "rows" dict and nothing was
-        # ever compared. A seventh column (treated/control fold) existed in an earlier layout, so
-        # both widths are accepted and the extra cell is read only when present.
+        # tab:panel has six columns (K, #sites, index, control index, enrichment, control enr.);
+        # a seventh (treated/control fold) appears in some layouts and is read only when present.
         if len(cells) < 6:
             continue
         k = _num(cells[0])

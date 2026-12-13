@@ -1,15 +1,15 @@
 #!/usr/bin/env python
-"""nn_12_k13_all.py -- direct 13-mer containment similarity stratification for ALL FOURTEEN
+"""kmer_similarity_all.py -- direct 13-mer containment similarity stratification for ALL FOURTEEN
 constructs, so panel B of Figure S4 covers the same panel as panel A.
 
-WHY A SECOND MEASURE AT ALL. The RNA-FM similarity in nn_10_all.py / nn_11_adar.py is computed in
+WHY A SECOND MEASURE AT ALL. The RNA-FM similarity in rnafm_similarity.py / rnafm_similarity_adar.py is computed in
 the model's own representation: block 0 of the stored multipool vector is literally one of the six
 tokens the trunk consumes. Binning on it therefore partly bins on a feature the model uses, which
 makes it the conservative choice for asking "does performance depend on similarity" but a poor
 choice for asking "is this just homology". Canonical k-mer containment is raw sequence and shares
 nothing with the model, so the two answer different questions and are reported side by side.
 
-METHOD, identical to nn_2_strat.py, which ran the two development constructs:
+METHOD, identical to kmer_similarity.py, which ran the two development constructs:
   per gene, canonical 13-mers (min of forward and reverse-complement 2-bit encoding), splitmix64
   hashed, FracMinHash-subsampled at 1/8, deduplicated; k-mers carried by more than MAXG genes are
   dropped as repeats rather than homology. A test gene's similarity is the maximum, over the genes
@@ -17,7 +17,7 @@ METHOD, identical to nn_2_strat.py, which ran the two development constructs:
   StratifiedGroupKFold(5, shuffle, seed 0) on gene stratified on rate>1%, recomputed in stored meta
   row order, which is the order the oofpred parquet was written in. Nothing is retrained.
 
-WHAT IS ADDED HERE over nn_2_strat.py: the coverage-decile matching of nn_4_covmatch.py is folded
+WHAT IS ADDED HERE over kmer_similarity.py: the coverage-decile matching of coverage_matching.py is folded
 in, so each quintile reports the coverage-matched AUROC and the coverage-only AUROC in the same
 cells. Without that control the least-similar quintile's result is uninterpretable, because that
 quintile is also systematically the deepest-covered.
@@ -38,7 +38,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 SP = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SP)
-import nn_2_strat as S                       # kmer_hashes / nn_k21 / read_fa; its main() is guarded
+import kmer_similarity as S                       # kmer_hashes / nn_k21 / read_fa; its main() is guarded
 
 SEED = 0
 NBIN, NDEC, MINCELL = 5, 10, 2000

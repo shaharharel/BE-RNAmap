@@ -31,3 +31,7 @@ __pycache__/
 
 # conda scratch files
 condaenv.*
+
+# Figure inputs and outputs
+figures/data/
+figures/out/

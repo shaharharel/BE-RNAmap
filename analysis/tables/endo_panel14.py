@@ -15,14 +15,10 @@ are not a transfer that might fail, they are the NEGATIVE CONTROL, and the predi
   either source -> the 8 TadA constructs                should be flat (enr ~1x, AUROC ~0.5)
 A transfer that worked on TadA would be the more interesting result and is reported as found.
 
-WHY THE TWO EXISTING RUNS WERE NOT ENOUGH. endo_apobec_panel.py (rAPOBEC1 v4, BE-RNAmap-small with
-RNA-FM, 4.186x on PRJNA498063) and endo_panel.py (a motif84+loop9 HistGradientBoosting, 1.133x on the
-same target) differ in BOTH the endo training set and the feature set, so their numbers are not
-comparable to each other, and together they covered two constructs of fourteen with no ADAR at all.
-Here every row uses the SAME architecture (BE-RNAmap-small: edited-base RNA-FM 640 + hand 93) and
-the SAME featurisation function, so a difference between two cells is a difference in biology.
+Every row uses the same architecture (edited-base RNA-FM 640 + hand 93) and the same featurisation
+function, so a difference between two cells is a difference in biology.
 
-PROTOCOL, copied not rewritten (arms_matched.py, adar_matched.py):
+PROTOCOL:
   rows        the construct's meta shards for the eleven; for the ADAR three the DE-DUPLICATED
               (chrom,pos) join of its sites table to its prediction, since a plain inner merge
               multiplies rows through overlapping gene annotations

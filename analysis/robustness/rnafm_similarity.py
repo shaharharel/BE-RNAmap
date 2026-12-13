@@ -1,8 +1,7 @@
 #!/usr/bin/env python
-"""nn_10_all.py -- nearest-training-gene RNA-FM similarity stratification for every panel construct.
+"""Nearest-training-gene RNA-FM similarity stratification, per construct.
 
-Generalises nn_7_rnafm.py from the two development constructs to all whose published out-of-fold
-predictions and complete feature store are on this box. For each construct:
+For each construct:
 
   1. per-gene RNA-FM embedding = mean over the gene's covered positions of the 640-d edited-base
      block, mean-centered across genes, L2 normalised. Centering is required: uncentered, gene
@@ -13,12 +12,9 @@ predictions and complete feature store are on this box. For each construct:
   3. quintile bins, and within each bin: AUROC, AUROC matched on coverage decile, the coverage-only
      AUROC in the same cells (the floor), and top-0.1% editing-index enrichment.
 
-GUARD. Each construct's pooled AUROC must reproduce its published value before anything is
-reported, because the feature store on this box also holds later re-runs that are NOT the
-published predictions (ABEmax's re-run scores 0.7486 against the published 0.7675). A construct
-whose pooled AUROC does not match is reported as a mismatch and skipped, never silently used.
-
-Nothing is retrained: these are the published predictions, re-binned.
+Each construct's pooled AUROC must reproduce its published value before anything is reported; a
+construct whose pooled AUROC does not match is reported as a mismatch and skipped. Nothing is
+retrained: these are the published predictions, re-binned.
 """
 from __future__ import annotations
 import glob, json, os, time

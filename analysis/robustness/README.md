@@ -8,13 +8,12 @@ nothing else is changed.
 |---|---|
 | `epoch_curve.py` | per-epoch train and held-out curves over 30 epochs |
 | `hp_table.py` | the epoch-20 numbers for each sweep cell |
-| `nn_1_cds.py` | the per-gene CDS sequences the k-mer sketches are built from |
-| `nn_2_strat.py` | both similarity measures on the two development constructs |
-| `nn_4_covmatch.py` | the coverage-decile matching used inside every similarity bin |
-| `nn_7_rnafm.py` | RNA-FM similarity, two development constructs |
-| `nn_10_all.py` | RNA-FM similarity, the eleven non-ADAR constructs |
-| `nn_11_adar.py` | RNA-FM similarity, the three ADAR constructs |
-| `nn_12_k13_all.py` | 13-mer containment similarity, all fourteen constructs |
+| `cds_sequences.py` | per-gene CDS sequences, the input to the k-mer sketches |
+| `kmer_similarity.py` | k-mer sketching and containment, and the two-construct run |
+| `coverage_matching.py` | the coverage-decile matching used inside every similarity bin |
+| `rnafm_similarity.py` | RNA-FM similarity, the eleven non-ADAR constructs |
+| `rnafm_similarity_adar.py` | RNA-FM similarity, the three ADAR constructs |
+| `kmer_similarity_all.py` | 13-mer containment similarity, all fourteen constructs |
 
 The two figures are drawn by `figures/fig_s3.py` and `figures/fig_s4.py`.
 
@@ -29,21 +28,21 @@ only the first 640 columns, the edited-base block.
 | Variable | What it points at |
 |---|---|
 | `STORE` | the directory of per-construct universes, one subdirectory each |
-| `BERNAMAP_SHARD_URI` | an object-store prefix holding the same shards, for `nn_11_adar.py`, which streams them one at a time because the three ADAR universes do not fit on disk together |
+| `BERNAMAP_SHARD_URI` | an object-store prefix holding the same shards, for `rnafm_similarity_adar.py`, which streams them one at a time because the three ADAR universes do not fit on disk together |
 | `PH` | the training module, for `epoch_curve.py`, which imports the published trunk, loader and `enrich()` from it rather than reimplementing them |
 | `WORK` | where results are written |
 | `BERNAMAP_REPO` | the checkout, for the two scripts that resolve reference files relative to it |
-| `FASTA`, `REFGENE` | hg38 and refGene, for `nn_1_cds.py`, which extracts CDS sequence |
+| `FASTA`, `REFGENE` | hg38 and refGene, for `cds_sequences.py`, which extracts CDS sequence |
 
 Each script refuses to start, with an explanation, when a directory it needs is
 unset.
 
 ## Order
 
-`nn_1_cds.py` builds the per-gene CDS set once; the k-mer sketches depend only
-on the CDS, not on the construct, so `nn_2_strat.py` and `nn_12_k13_all.py`
-reuse them. `nn_4_covmatch.py` defines the coverage matching that
-`nn_12_k13_all.py` folds in. The RNA-FM scripts are independent of all four.
+`cds_sequences.py` builds the per-gene CDS set once; the k-mer sketches depend only
+on the CDS, not on the construct, so `kmer_similarity.py` and `kmer_similarity_all.py`
+reuse them. `coverage_matching.py` defines the coverage matching that
+`kmer_similarity_all.py` folds in. The RNA-FM scripts are independent of all four.
 
 ## What they check on themselves
 

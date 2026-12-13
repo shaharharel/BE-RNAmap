@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""nn_2_strat.py -- is the out-of-fold performance driven by near-duplicate training genes?
+"""kmer_similarity.py -- is the out-of-fold performance driven by near-duplicate training genes?
 
 THE QUESTION. Held-out-gene evaluation excludes a test gene by NAME. It does not exclude that
 gene's paralogues, so it is fair to ask whether the model generalises or merely recognises a

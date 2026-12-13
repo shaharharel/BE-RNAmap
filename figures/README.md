@@ -49,9 +49,8 @@ scripts read, so it is not a drop-in `BERNAMAP_FIGURE_DATA`.
 
 ## The arm key
 
-Stored artifacts index the full model as `deaminaformer`, the name it had while
-the results were produced. The key is part of those files, so it is left alone;
-every printed label says BE-RNAmap.
+Stored artifacts index the full model under the key `deaminaformer`. The key is
+part of those data files and is left alone; every printed label says BE-RNAmap.
 
 ## Rebuilding
 
