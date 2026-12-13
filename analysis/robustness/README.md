@@ -1,8 +1,7 @@
 # Robustness analyses
 
 The producers behind the optimization and sequence-similarity robustness
-figures. Paths that were fixed to one machine are environment variables;
-nothing else is changed.
+figures. Input locations are environment variables.
 
 | Script | Produces |
 |---|---|

@@ -1,7 +1,6 @@
 # Reproduction
 
-How to go from public accessions to the paper's results. No stored results are
-read at any point: every number comes out of your own run.
+How to go from public accessions to the paper's results.
 
 ## What it costs
 
@@ -88,9 +87,9 @@ python train/run_oof.py --features data/features/$CONSTRUCT \
     --arm berrnamap --loss focal --out-dir results/$CONSTRUCT --device cuda
 
 # the two model-free baselines, for comparison: seconds, CPU, no RNA-FM needed
-python train/run_oof.py --features out/uni_$CONSTRUCT \
+python train/run_oof.py --features data/features/$CONSTRUCT \
     --arm kmer --out-dir results/${CONSTRUCT}_kmer
-python train/run_oof.py --features out/uni_$CONSTRUCT \
+python train/run_oof.py --features data/features/$CONSTRUCT \
     --arm pwm --out-dir results/${CONSTRUCT}_pwm
 ```
 

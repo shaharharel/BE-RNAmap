@@ -1,11 +1,8 @@
 # Figure producers
 
-The scripts that drew the figures in the paper, unchanged except for paths and
-the model's name.
-
-They read aggregated results and write PDFs. Neither is in this repository: no
-results file is committed here, and the figures themselves belong to the paper.
-Both directories come from the environment.
+The scripts that drew the figures in the paper. They read aggregated results
+and write PDFs; both directories come from the environment, and neither the
+inputs nor the PDFs are committed here.
 
 ```bash
 export BERNAMAP_FIGURE_DATA=/path/to/aggregated/inputs
@@ -52,13 +49,11 @@ scripts read, so it is not a drop-in `BERNAMAP_FIGURE_DATA`.
 Stored artifacts index the full model under the key `deaminaformer`. The key is
 part of those data files and is left alone; every printed label says BE-RNAmap.
 
-## Rebuilding
+## Notes
 
-`fig_abl14.py` and `fig_endo14.py` were rebuilt from these copies and compared
-with the PDFs in the paper: every text element, including every number and
-label, matches. The files are not byte-identical, which is font embedding
-rather than content.
+`fig2_enrichment.py` stops when a construct lacks its canonical control run,
+since the panel's constructs would not be comparable. Pass `--canon-dir` at the
+scored universes.
 
-`fig2_enrichment.py` refuses to draw when a construct lacks its canonical
-control run, rather than drawing a panel whose constructs are not comparable.
-That refusal is deliberate; pass `--canon-dir` at the scored universes.
+Output PDFs will not be byte-identical to the published ones: font embedding
+differs between matplotlib builds. `environment.yml` pins the version used.

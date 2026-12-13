@@ -11,11 +11,11 @@ python reproduce/manuscript_targets.py            # print the parsed targets
 python reproduce/manuscript_targets.py --json t.json
 ```
 
-The manuscript source is given explicitly rather than guessed at, so the check
-cannot be run against a copy other than the one intended. The parser reports
-which targets it read and, under `unavailable`, any whose table it did not find
-or whose rows did not match, so a run over zero cells cannot be mistaken for a
-clean one.
+`MS_ROOT` is required: the manuscript is never guessed at. The parser lists the
+targets it read and, under `unavailable`, any whose table it did not find or
+whose rows did not match. Table parsers are tied to the layout of the tables
+they read, so a restructured table reports as unavailable until its parser is
+updated.
 
 | File | Role |
 |---|---|
@@ -29,6 +29,5 @@ clean one.
 | `lib/validate_labels.py` | label sanity checks on a prediction table |
 
 `check.py`, `infer.py` and `tables/` read regenerated values and saved
-parameters. Neither results files nor checkpoints are committed here, so they
-run against outputs you have produced. They define how each comparison is made,
-cell by cell and with which tolerance.
+parameters, which you produce with the pipeline and training stages; neither is
+committed here.

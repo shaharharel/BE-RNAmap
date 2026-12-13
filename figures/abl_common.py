@@ -111,15 +111,10 @@ def fam_legend_handles(Line2D, lw=1.4):
     return [Line2D([0], [0], color=FAMCOL[f], lw=lw, label=f) for f in FAMORDER]
 
 
-# ---------------------------------------------------------------------------------------
-# Additions for the second round of candidates (fig_abl_opt7/8/9).
-#
-# EQUIVALENCE BAND. Declared once and applied SYMMETRICALLY: an arm inside the band of the
-# row's best arm is drawn hollow and counted as tied-best, and that includes BE-RNAmap,
-# so the device demotes our own narrow wins as readily as it rescues a narrow loss. The two
-# widths are measurement facts, not conveniences: 0.002 is the full observed AUROC range over
-# three refits of the same model, and 8% is the worst measured retrain coefficient of
-# variation on enr@0.1% (sd 1.413 on a mean of 17.711, ABEmax 660112).
+# Equivalence band, applied symmetrically to every arm including BE-RNAmap: an arm inside the
+# band of the row's best arm is drawn hollow and counted as tied-best. Both widths are measured
+# retrain variation: 0.002 is the full AUROC range over three refits of one model, and 8% is the
+# worst retrain coefficient of variation on enr@0.1% (sd 1.413 on a mean of 17.711).
 BAND_ENR = 0.08         # relative, on enrichment
 BAND_AUROC = 0.002      # absolute, on AUROC
 EPS = 1e-9              # a cell exactly ON the boundary counts as tied, not as a loss

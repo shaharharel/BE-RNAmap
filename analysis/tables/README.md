@@ -1,8 +1,7 @@
 # Supplementary table producers
 
-The statistical analyses behind the supplementary tables, as they were written.
-Paths that were fixed to one machine are environment variables or arguments;
-nothing else is changed.
+The statistical analyses behind the supplementary tables. Input locations are
+environment variables or arguments.
 
 | Script | Table |
 |---|---|

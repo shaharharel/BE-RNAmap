@@ -8,8 +8,7 @@ producer behind the external comparison in Supplementary Table S15.
 python analysis/external/score_rnaoffscan.py --sites sites.parquet --out scored.parquet
 ```
 
-It takes no hardcoded paths. Two things about it are worth knowing before
-reading its output.
+Two things are worth knowing before reading its output.
 
 Their released script emits argmax labels only. Ranking needs a continuous
 score, so this keeps the positive-class margin, `logit[1] - logit[0]`, which is

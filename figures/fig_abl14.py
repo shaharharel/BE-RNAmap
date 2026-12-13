@@ -42,27 +42,20 @@ ASIZE = {"kmer": 3.0, "pwm": 3.0, "struct": 3.0, "rnafm": 3.0, "deaminaformer": 
 
 
 # ------------------------------------------------------------------------------------------
-# SIGNIFICANCE. ci_arms14.json holds, per construct and per metric, the paired gene-block
-# bootstrap of BE-RNAmap against the strongest BASELINE on that construct, the comparator
-# fixed by its own point estimate before the resampling. Holm is applied here, once, over the
-# fourteen constructs, separately for each metric, because each panel is its own family of
-# fourteen tests.
-#
-# RESOLUTION. B = 2000, so a p value of zero means "below 1/2000", and the smallest Holm
-# adjusted p the design can produce is 14 * 0.0005 = 0.007. A third star is therefore
-# unreachable by construction and is not used; the footnote says so rather than letting a
-# reader read its absence as a weak result.
+# ci_arms14.json holds, per construct and metric, the paired gene-block bootstrap of
+# BE-RNAmap against the strongest baseline on that construct, the comparator fixed by its
+# own point estimate before resampling. Holm is applied once over the fourteen constructs,
+# separately per metric. B = 2000, so the smallest adjusted p the design can produce is
+# 14 * 0.0005 = 0.007: a third star is unreachable and is not used.
 _CIP = os.path.join(DATADIR, "ci_arms14.json")
 CI = json.load(open(_CIP)) if os.path.exists(_CIP) else {}
 PFLOOR = 1.0 / 2000
 
 
-# POINT ESTIMATES come from the same file as the stars, deliberately. arm_ci14.py refits the k-mer
-# and PWM tables in memory on the rows it tests, so its point estimates differ from the stored ones
-# by a few parts in a thousand on the eleven non-ADAR universes, and on the three ADAR universes by
-# much more, because it is the only place the minus-strand reverse complement is applied. Drawing a
-# marker from one fit and its star from another would put a tested difference next to an untested
-# pair of numbers. BE-RNAmap and RNA-FM are read from disk in both and agree exactly.
+# Point estimates come from the same file as the stars, so each marker and its star describe
+# the same fit. The k-mer and PWM tables are refitted in memory for the test, which shifts them
+# slightly on the non-ADAR universes and more on the ADAR ones, where the minus-strand reverse
+# complement is applied.
 def ci_val(k, arm, metric):
     a = CI.get(k, {}).get("arms", {}).get(arm)
     return float("nan") if a is None else float(a[metric])
@@ -81,18 +74,12 @@ def holm_stars(metric):
     return out
 
 
-# Cells where the gene-block bootstrap resolves a margin that RETRAINING does not reproduce.
-# The bootstrap resamples evaluation genes while conditioning on one pair of fitted vectors, so it
-# measures evaluation variance only and is blind to fit-to-fit variance. On BE4max-A3A at AUROC
-# those two sources disagree by a factor of six: refitting both arms at five seeds on a pinned fold
-# split gives a BE-RNAmap-minus-RNA-FM difference of mean +0.0005, SD 0.0041, with BE-RNAmap
-# ahead in 3 of 5 seeds, against a within-fit gene-block SD of 0.00066. Combining both sources puts
-# the interval at [-0.0077, +0.0086], which contains zero. The published cell also happens to pair
-# the second LOWEST of five BE-RNAmap draws with the second HIGHEST of five RNA-FM draws.
-# An independent pre-existing artifact agrees: results/df_replicate_spread.json records AUROC
-# spanning 0.0189 across three retrains of one recipe on another construct.
-# So the honest glyph is "ns", a tie, not a resolved loss. The bootstrap number itself is sound and
-# reproduces to the digit at B=10000; it is answering a narrower question than the figure asks.
+# Cells where the gene-block bootstrap resolves a margin that retraining does not reproduce.
+# The bootstrap resamples evaluation genes conditional on one pair of fitted vectors, so it
+# measures evaluation variance only. On BE4max-A3A at AUROC, refitting both arms at five seeds
+# on a pinned fold split gives a difference of mean +0.0005, SD 0.0041, against a within-fit
+# gene-block SD of 0.00066; combining both sources gives [-0.0077, +0.0086], which contains
+# zero. These cells are drawn as a tie.
 SEED_TIE = {("auroc", "BE4max-A3A_660112")}
 
 

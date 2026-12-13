@@ -35,10 +35,8 @@ STRAND. The published per-site features are transcript-oriented: the centre base
 every CBE universe and A on every ABE universe, and the endo training sequences are likewise A- or
 C-centred. The ADAR sites tables are GENOMIC, and on the minus strand hg38 carries T at the edited
 position. Windows built for the ADAR three are therefore reverse-complemented on the minus strand
-before featurisation, and the centre base is asserted to be A. (Note for the record: adar_motif.py and
-adar_matched.py read the plus strand without reverse-complementing. For a table fit out-of-fold on that
-same construct that is a weakening rather than an error, since the centre base still encodes the
-strand, but it is not usable here, where the model was trained on transcript-oriented windows.)
+before featurisation, and the centre base is asserted to be A, because the model was trained on
+transcript-oriented windows.
 
 ADAR ROW COUNT. All fourteen constructs, the ADAR three included, are measured on their FULL
 universes (5.3M to 5.7M rows for the ADAR three), with both references recomputed on exactly those
@@ -377,8 +375,8 @@ def stage_endo(work, dev):
         grp = pd.read_parquet(os.path.join(work, f"endo_{key}_grp.parquet")).grp.values
 
         if not os.path.exists(meta_p):
-            # in-distribution sanity: held-out-GROUP OOF, plus plain stratified for the rAPOBEC1 row
-            # so it is directly comparable to the published endo_apobec_panel.py number (0.6952)
+            # in-distribution sanity: held-out-group out-of-fold, plus plain stratified for the
+            # rAPOBEC1 row, which is comparable to the published 0.6952
             oofg = np.zeros(len(y))
             for tr, te in StratifiedGroupKFold(5, shuffle=True, random_state=SEED).split(C, y, grp):
                 oofg[te] = predict(fit_model(C, H, y, tr, dev), C[te], H[te], dev)

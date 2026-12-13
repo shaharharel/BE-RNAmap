@@ -39,14 +39,10 @@ PANELS = [
      [11.45, 8.95, 7.92, 5.33], [4.14, 2.01, 1.80, 1.43], None),
 ]
 
-# The three PRJNA811343 TadA constructs are NOT transcribed by hand: they are read from the
-# canonical OOF JSONs, so the figure and tab:panel cannot drift apart. "Canonical" here means the
-# same settings as every other full-universe row (--subsample 0 --train-cap 400000 --epochs 20,
-# batch size from the arch), which is why the October pass is not reused: it ran at the trainer's
-# default cap of 1.5M and fell back to bs=2048 after an OOM, so its enrichments are not comparable.
-# ABEmax is re-run under the same settings as a control and its enrichment is checked against the
-# committed 34.83x below; a mismatch means the three new panels are NOT comparable and the figure
-# refuses to build rather than quietly mixing two training regimes.
+# Every construct is read from its out-of-fold JSON, and every run must use the panel's
+# settings (--subsample 0 --train-cap 400000 --epochs 20, batch size from the architecture).
+# ABEmax serves as the control: its enrichment is checked against the committed 34.83x, and a
+# mismatch stops the figure rather than mixing two training regimes in one panel.
 from construct_filter import keep_construct  # noqa: E402
 
 EXTRA = [  # filtered below by the universe threshold in construct_filter.py
@@ -61,15 +57,13 @@ EXTRA = [  # filtered below by the universe threshold in construct_filter.py
     ("ABE  (660112, ABEmax / TadA)",        C_TADA,   "ABEmax_660112"),
     ("CBE  (660112, BE4max / APOBEC1)",     C_APOBEC, "BE4max_660112"),
     ("CBE  (660112, BE4max-A3A / APOBEC3A)", C_APOBEC, "BE4max-A3A_660112"),
-    # Added for the revision. The two SECURE variants are the triage test: each is a published
-    # low-RNA-off-target redesign of a construct ALREADY in the panel, scored against the same
-    # control, so the measured burden ordering is known in advance and external to this model.
-    # ABEmax-E59A/V106W is the ABEmax backbone carrying TadA E59A and TadA* V106W (SRA sample
-    # "E59A_V106W(star)"; benchmarked as ABEmaxAW in Li et al. 2021, the study behind PRJNA660634).
-    # Measured: miniABEmax-V82G 0.0892% against ABEmax 0.4928% (5.5x down), and E59A/V106W 0.1908%
-    # against ABE8e 2.7647% in PRJNA811343 (14.5x down). Both orderings come out right, and both
-    # ENRICHMENT values come out LOWER than the parent's, which is the point: enrichment is a
-    # within-editor concentration measure and does not rank editors by burden.
+    # Each of these is a published low-RNA-off-target redesign of a construct already in the
+    # panel, scored against the same control, so the burden ordering is known independently of
+    # this model. ABEmax-E59A/V106W is the ABEmax backbone carrying TadA E59A and TadA* V106W
+    # (SRA sample "E59A_V106W(star)"; ABEmaxAW in Li et al. 2021, the study behind PRJNA660634).
+    # Measured burden: miniABEmax-V82G 0.0892% against ABEmax 0.4928%, E59A/V106W 0.1908%
+    # against ABE8e 2.7647%. Enrichment is lower for both than for the parent: it measures
+    # within-editor concentration and does not rank editors by burden.
     ("ABE  (565401, miniABEmax-V82G / TadA)", C_TADA,   "miniABEmax-V82G_565401"),
     ("ABE  (660634, ABEmax-E59A/V106W / TadA)", C_TADA,  "E59A-V106W_660634"),
     # PRJNA528561 (BE3) was acquired as a better-powered cytosine replication arm and is NOT
