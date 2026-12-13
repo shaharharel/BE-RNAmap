@@ -112,9 +112,9 @@ def panel_with_control(pred, rate_t, cov_t, rate_c, cov_c, n_universe=None):
     return round(G_t, 4), round(G_c, 4), out
 
 
-# ---- gene-block bootstrap significance (paired: DeaminaFormer vs best-other on a metric) ----
+# ---- gene-block bootstrap significance (paired: BE-RNAmap vs best-other on a metric) ----
 def gene_block_p(metric_fn, pred_df, pred_other, rate, gene, B=1000, seed=0):
-    """One-sided p that DeaminaFormer does NOT beat `other` on metric_fn (resample genes w/ replacement).
+    """One-sided p that BE-RNAmap does NOT beat `other` on metric_fn (resample genes w/ replacement).
     metric_fn(pred, rate, sel_idx) -> scalar. Matches stop_table5_full's bootstrap (there B=300)."""
     rng = np.random.default_rng(seed)
     genes, ginv = np.unique(gene, return_inverse=True)

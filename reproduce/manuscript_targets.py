@@ -184,9 +184,9 @@ def parse_translate(tex: str) -> dict:
     return out
 
 
-_ABL_MODS = ["Structure only", "$k$-mer", "PWM", "RNA-FM only", "DeaminaFormer"]
+_ABL_MODS = ["Structure only", "$k$-mer", "PWM", "RNA-FM only", "BE-RNAmap"]
 _ABL_KEY = {"Structure only": "struct", "$k$-mer": "kmer", "PWM": "pwm",
-            "RNA-FM only": "rnafm", "DeaminaFormer": "deaminaformer"}
+            "RNA-FM only": "rnafm", "BE-RNAmap": "deaminaformer"}
 
 
 def _mod_of(cell: str):

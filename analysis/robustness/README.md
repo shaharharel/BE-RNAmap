@@ -8,23 +8,42 @@ nothing else is changed.
 |---|---|
 | `epoch_curve.py` | per-epoch train and held-out curves over 30 epochs |
 | `hp_table.py` | the epoch-20 numbers for each sweep cell |
-| `nn_7_rnafm.py` | similarity stratification, two development constructs |
-| `nn_10_all.py` | similarity stratification, the eleven non-ADAR constructs |
-| `nn_11_adar.py` | similarity stratification, the three ADAR constructs |
+| `nn_1_cds.py` | the per-gene CDS sequences the k-mer sketches are built from |
+| `nn_2_strat.py` | both similarity measures on the two development constructs |
+| `nn_4_covmatch.py` | the coverage-decile matching used inside every similarity bin |
+| `nn_7_rnafm.py` | RNA-FM similarity, two development constructs |
+| `nn_10_all.py` | RNA-FM similarity, the eleven non-ADAR constructs |
+| `nn_11_adar.py` | RNA-FM similarity, the three ADAR constructs |
+| `nn_12_k13_all.py` | 13-mer containment similarity, all fourteen constructs |
 
-## Running them
+The two figures are drawn by `figures/fig_s3.py` and `figures/fig_s4.py`.
 
-Each reads the feature store written by the scoring runs, and `epoch_curve.py`
-imports the published trunk, loader and `enrich()` from the training driver
-rather than reimplementing them. Each refuses to start, with an explanation,
-when the directory it needs is unset.
+## Inputs
 
-```
-PH=/path/to/training/module            epoch_curve.py
-STORE=/path/to/feature/store           nn_7_rnafm.py, nn_10_all.py
-BERNAMAP_SHARD_URI=object-store-prefix nn_11_adar.py
-WORK=/path/to/write/results            all of them
-```
+Every one of these reads the per-construct scored universe: a directory of
+`meta_*.parquet` shards carrying `chrom`, `pos`, `gene`, `cov_t` and `rate_t`,
+alongside the published out-of-fold prediction parquet for that construct. The
+RNA-FM scripts additionally read the stored `rnafm_*` shards, of which they use
+only the first 640 columns, the edited-base block.
+
+| Variable | What it points at |
+|---|---|
+| `STORE` | the directory of per-construct universes, one subdirectory each |
+| `BERNAMAP_SHARD_URI` | an object-store prefix holding the same shards, for `nn_11_adar.py`, which streams them one at a time because the three ADAR universes do not fit on disk together |
+| `PH` | the training module, for `epoch_curve.py`, which imports the published trunk, loader and `enrich()` from it rather than reimplementing them |
+| `WORK` | where results are written |
+| `BERNAMAP_REPO` | the checkout, for the two scripts that resolve reference files relative to it |
+| `FASTA`, `REFGENE` | hg38 and refGene, for `nn_1_cds.py`, which extracts CDS sequence |
+
+Each script refuses to start, with an explanation, when a directory it needs is
+unset.
+
+## Order
+
+`nn_1_cds.py` builds the per-gene CDS set once; the k-mer sketches depend only
+on the CDS, not on the construct, so `nn_2_strat.py` and `nn_12_k13_all.py`
+reuse them. `nn_4_covmatch.py` defines the coverage matching that
+`nn_12_k13_all.py` folds in. The RNA-FM scripts are independent of all four.
 
 ## What they check on themselves
 
@@ -33,7 +52,16 @@ published run and consumes the random stream in the same order, so epoch 20
 reproduces the published result. It prints that comparison, which is the
 correctness gate on the whole script.
 
-`nn_10_all.py` and `nn_11_adar.py` refuse to report a construct whose pooled
-AUROC does not match its published value, because the same store also holds
-later re-runs that are not the published predictions. Nothing is retrained:
-the published out-of-fold predictions are re-binned by similarity.
+Every similarity script refuses to report a construct whose pooled AUROC does
+not match its published value, because the same store also holds later re-runs
+that are not the published predictions. Nothing is retrained: the published
+out-of-fold predictions are re-binned by similarity.
+
+## The two measures
+
+RNA-FM similarity is computed in the model's own representation: that block is
+one of the six tokens the trunk consumes, so binning on it partly bins on a
+feature the model uses. It is the conservative choice for asking whether
+performance depends on similarity, and a poor one for asking whether the result
+is homology. Canonical 13-mer containment is raw sequence and shares nothing
+with the model. They answer different questions and are reported side by side.

@@ -96,7 +96,7 @@ class Block(nn.Module):
         return x + s.ff(s.ln2(x))
 
 
-class AttnNet(nn.Module):          # DeaminaFormer
+class AttnNet(nn.Module):          # BE-RNAmap
     def __init__(s, d=128, layers=2, heads=4):
         super().__init__(); s.emb = TokenEmbed(d); s.blocks = nn.ModuleList([Block(d, heads) for _ in range(layers)])
         s.cls = nn.Parameter(torch.zeros(1, 1, d)); s.ln = nn.LayerNorm(d); s.head = nn.Linear(d, 1)

@@ -25,9 +25,15 @@ python figures/fig_abl14.py
 | `fig_abl14.py` | Figure 8 |
 | `build_motif_figure.py` | Supplementary Figure S1 |
 | `plot_architecture.py` | Supplementary Figure S2 |
+| `fig_s3.py` | Supplementary Figure S3 |
+| `fig_s4.py` | Supplementary Figure S4 |
 
 `figstyle.py`, `abl_common.py`, `fig_ablation_main.py`, `construct_filter.py`
 and `fig_deliverable_constructs.py` are shared by several of them.
+
+`fig_s3.py` reads the per-epoch curve JSONs from `--curves`; `fig_s4.py` reads
+the similarity bins from `--rnafm` and, for the second panel, `--kmer`. Both
+are produced by `analysis/robustness/`.
 
 ## Inputs
 

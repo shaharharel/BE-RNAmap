@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """control_rescore.py -- Table 2 control columns (Control index / Control enr. / t/c fold).
 
-Ranks the UNTREATED-control per-position rate/coverage by the SAME DeaminaFormer OOF prediction
+Ranks the UNTREATED-control per-position rate/coverage by the SAME BE-RNAmap OOF prediction
 (the model never sees control), then reports the control index and treated/control fold at each K%.
 This is the "local control-panel rescore" referenced in oof_universe_gated.py; here it is a single
 helper that feeds reproduce/tables/assemble.py (retrain mode) via metrics.panel_with_control.

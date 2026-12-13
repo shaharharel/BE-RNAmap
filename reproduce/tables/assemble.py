@@ -185,7 +185,7 @@ def retrain_all():
                                  "ctrl_idx": c.get("ctrl_idx", {"status": "rescore-pending"}),
                                  "ctrl_enr": c.get("ctrl_enr", {"status": "rescore-pending"}),
                                  "tc": c.get("tc", {"status": "rescore-pending"})}
-        # DeaminaFormer Table-4 row from the same full-universe preds
+        # BE-RNAmap Table-4 row from the same full-universe preds
         enz = ED_ENZ[ed]
         t4.setdefault(enz, {})["deaminaformer"] = MM.ablation_row(pred, rate, cov)
     # ablation arms (struct/rnafm) + baselines from ablate preds if present
