@@ -3,6 +3,10 @@
 #   python3.11 -m venv .venv && source .venv/bin/activate
 #   pip install -r requirements.txt
 #
+# environment.yml is the supported environment: it is what the test suite and
+# the walkthrough are verified against. This file holds the same packages at
+# the same versions for installations that cannot use conda.
+#
 # The pipeline also needs the SRA Toolkit, STAR and samtools on PATH; those are
 # not pip packages. See docs/reproduction.md.
 
@@ -18,6 +22,8 @@ rna-fm==0.2.2
 
 ViennaRNA==2.7.2
 pysam==0.24.0
+
+matplotlib==3.10.8  # the version that produced the published figures
 
 pytest==8.4.2
 

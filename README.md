@@ -100,12 +100,16 @@ pipeline above.
 
 Six tokens, one per input block, plus a learned CLS token, through two
 transformer layers of width 128 with four heads; the prediction is read off CLS.
-The blocks are four pooled RNA-FM vectors of the 201-nt window, a convolutional
-summary of the 51x51 ViennaRNA contact map, and 93 hand features (the central
-one-hot motif and nine loop-geometry descriptors). 391,169 parameters.
+The blocks are four RNA-FM vectors pooled over the central 51 nucleotides of
+the 201-nt window (mean, max, standard deviation and the target base), a
+convolutional summary of the 51x51 ViennaRNA contact map, and 93 hand features
+(the central +/-10 one-hot motif, 84 columns, and nine loop-geometry
+descriptors). 391,169 parameters.
 
-Training uses `StratifiedGroupKFold(5)` grouped by gene, AdamW at lr 2e-3, 20
-epochs, batch 8192.
+Training uses `StratifiedGroupKFold(5)` grouped by gene and stratified on
+edited-site prevalence, with training folds capped at 400,000 positions, and
+AdamW at learning rate 2e-3 and weight decay 1e-4 for 20 fixed epochs at batch
+8192. [docs/reproduction.md](docs/reproduction.md) gives the full protocol.
 
 ### Comparison arms
 

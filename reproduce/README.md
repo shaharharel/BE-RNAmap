@@ -13,9 +13,18 @@ python reproduce/manuscript_targets.py --json t.json
 
 `MS_ROOT` is required: the manuscript is never guessed at. The parser lists the
 targets it read and, under `unavailable`, any whose table it did not find or
-whose rows did not match. Table parsers are tied to the layout of the tables
-they read, so a restructured table reports as unavailable until its parser is
-updated.
+whose rows did not match.
+
+## Coverage
+
+Each parser is tied to the layout of the table it reads, so a table that has
+been restructured reports as unavailable until its parser is updated. Against
+the submitted manuscript the harness parses two target groups, the
+stop-creating-edit table and the specificity values, and reports seven as
+unavailable: the panel, translation, ablation, characterization, consequence,
+pathogenicity and cancer tables. Run `manuscript_targets.py` to see the current
+state for your copy of the manuscript; a check that reports no gaps has
+compared only the targets it could parse.
 
 | File | Role |
 |---|---|

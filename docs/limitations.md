@@ -6,8 +6,9 @@ Properties of the method, not defects to be fixed before use.
 score, not an expected editing rate. Panel enrichment is computed from observed
 reads, and the model only decides which positions enter the panel.
 
-**ADAR outputs are propensities.** TadA and APOBEC models regress the
-transformed treated rate. ADAR models cannot, because endogenous A-to-I editing
+**ADAR outputs are propensities.** TadA and APOBEC models regress the treated
+rate as log(1 + 100r) under mean-squared error. ADAR models cannot, because
+endogenous A-to-I editing
 contributes to the treated rate on its own; they classify the clipped
 treated-minus-control difference above 1% under focal loss. The result is an
 ordering, not a calibrated probability, and is not on the same scale as TadA or
@@ -19,9 +20,11 @@ column alone is not interpretable.
 
 **Mate overlap inflates coverage.** The default extraction engine does not
 deduplicate overlapping mates, inflating depth at overlapping positions by about
-1.7x on this corpus. It cancels in the editing index and in any
-treated-to-control ratio, but not in absolute depth; use the pileup engine when
-absolute coverage matters.
+1.7x on this corpus. In a ratio such as the editing index it largely cancels,
+exactly so where both mates agree at a position and approximately where they do
+not, since a discordant pair is counted twice on one side only. It does not
+cancel in absolute depth. The pileup engine deduplicates; use it when absolute
+coverage or exact ratios matter.
 
 **Strandedness is a per-study setting.** The reported corpus was processed as
 reverse-stranded, correct for the TruSeq dUTP protocols these studies used.
@@ -33,9 +36,11 @@ T-to-C instead of A-to-G.
 definition. Untranslated regions, introns and alternative isoforms are outside
 the scored universe.
 
-**Structure is predicted, not measured.** Loop geometry and contact maps come
-from ViennaRNA folding of a 101-nt local window, which cannot represent
-long-range pairing beyond that window.
+**Structure is predicted, not measured.** ViennaRNA minimum-free-energy
+folding supplies both structural inputs: nine loop-geometry descriptors of the
+target base, folded over the 201-nt window, and a 51x51 base-pair contact map
+of the central +/-25 bases, folded over a 101-nt local window for cost. Neither
+can represent pairing beyond the window it was folded over.
 
 **The demo universe is simulated.** `examples/` generates editing rates from a
 motif rule. No number derived from it appears in the paper, the arms are not
