@@ -64,10 +64,9 @@ it costs roughly a terabyte of disk, a CUDA GPU and days for the full corpus.
 No results file is committed here, so nothing you see from this repository was
 read out of a stored answer.
 
-Not every analysis in the paper is here. `figures/README.md`,
-`reproduce/README.md` and `analysis/robustness/README.md` each state what their
-part covers and what it needs to run, and `docs/limitations.md` records what
-cannot be reproduced at all.
+`figures/README.md`, `reproduce/README.md` and
+`analysis/robustness/README.md` each describe what their part covers and what it
+needs to run.
 
 ## Install
 
