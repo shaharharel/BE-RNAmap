@@ -29,9 +29,23 @@ pipeline/      six stages from raw reads to model inputs, plus sample sheets
 train/         training and out-of-fold evaluation
 analysis/      the reported statistics
 examples/      a runnable walkthrough on a small simulated universe
-docs/          reproduction, data sources, limitations
+docs/          coverage, reproduction, data sources, limitations
 tests/         unit and end-to-end tests
 ```
+
+## What this covers
+
+This repository is the method: public accessions to a ranked susceptibility
+panel. It is not every analysis in the paper. Five of fifteen supplementary
+tables and two of eight main figures have their code here;
+[docs/coverage.md](docs/coverage.md) is a per-figure, per-table matrix of what is
+present, what is deposited and what has actually been verified.
+
+Aggregate results behind the figures and tables are deposited separately at
+Zenodo, [doi:10.5281/zenodo.25137527](https://doi.org/10.5281/zenodo.25137527),
+under CC BY 4.0, with a manifest mapping each file to what it supports. The
+figures and tables can be rebuilt from that archive without re-running any
+analysis. No results file is committed here.
 
 ## Install
 
@@ -44,10 +58,15 @@ pytest -m "not slow"
 The pipeline additionally needs the SRA Toolkit, STAR and samtools on `PATH`.
 Those are not Python packages; see [docs/reproduction.md](docs/reproduction.md).
 
-Tested on macOS 15 (arm64) with Python 3.11. The dependencies are all available
-for Linux x86-64 and nothing here is platform-specific, but that combination has
-not been exercised, and Windows has not been tried at all. STAR in particular is
-awkward on Windows; use WSL there.
+Tested platforms, both resolving to the same dependency versions and both
+passing the full suite:
+
+| Platform | Python | Result |
+|---|---|---|
+| macOS 15, arm64 | 3.11.18 | 172 passed |
+| Debian 13, x86-64 (container) | 3.11.18 | 172 passed |
+
+Windows has not been tried. STAR is awkward there in any case; use WSL.
 
 ## Try it in two minutes
 
