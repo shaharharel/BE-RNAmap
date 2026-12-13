@@ -95,7 +95,7 @@ def test_loaded_parameters_are_bit_identical_to_the_original(legacy_checkpoint):
 
 
 def test_predictions_are_bit_identical_after_translation(legacy_checkpoint):
-    """The property that actually matters to a reviewer reusing a checkpoint."""
+    """The property that actually matters to anyone reusing a checkpoint."""
     path, original = legacy_checkpoint
     loaded = load_checkpoint(path, "berrnamap", "cpu")
     original.eval()

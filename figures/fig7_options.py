@@ -132,7 +132,7 @@ def option_A():
     save(fig, "fig7_consequence14.pdf")
 
 
-# ------------------------------------------------- option A3: one row of three (reviewer cut)
+# ------------------------------------------------- option A3: one row of three
 def option_A3(out="fig7_consequence14_3panel.pdf"):
     """Stop-gain, ClinVar and COSMIC only, in a single row.
 

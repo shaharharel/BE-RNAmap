@@ -14,8 +14,8 @@ same artifacts), and this module adds only the things every candidate needs to a
   PAIRED      paired gene-block bootstrap, BE-RNAmap minus motif, on enr@0.1%, for all
               fourteen constructs (ci_enr01_all11.json plus ci_adar.json).
   holm()      Holm over the family of fourteen, alpha 0.05. Verdict per construct:
-              'df', 'motif' or 'ns'. Recomputed here rather than transcribed, because
-              ABLATION_NOTES.md says the table must not be treated as final.
+              'df', 'motif' or 'ns'. Recomputed here rather than transcribed, because the
+              tabulated verdicts were not final.
   TIE_*       the two tie devices used in the figures, both declared rather than inferred:
               a +/-5% ratio band on enrichment (a reading aid, not a test) and a 0.005
               AUROC / 0.01 Spearman tolerance, which is the scale on which these arms are
@@ -121,14 +121,14 @@ def fam_legend_handles(Line2D, lw=1.4):
 # so the device demotes our own narrow wins as readily as it rescues a narrow loss. The two
 # widths are measurement facts, not conveniences: 0.002 is the full observed AUROC range over
 # three refits of the same model, and 8% is the worst measured retrain coefficient of
-# variation on enr@0.1% (sd 1.413 on a mean of 17.711, ABEmax 660112, ABLATION_NOTES.md).
+# variation on enr@0.1% (sd 1.413 on a mean of 17.711, ABEmax 660112).
 BAND_ENR = 0.08         # relative, on enrichment
 BAND_AUROC = 0.002      # absolute, on AUROC
 EPS = 1e-9              # a cell exactly ON the boundary counts as tied, not as a loss
 
 # Retrain intervals. Only three constructs were ever reseeded; the numbers are the seed mean
-# and sd from ABLATION_NOTES.md ("Retrain-aware intervals"), carried here rather than recomputed
-# because the individual fits live in data/tailtrain/ and data/depth_*.json.
+# and sd over those seeds, carried here rather than recomputed because the individual fits are
+# stored per run rather than pooled.
 RETRAIN = {
     ("ABEmax_660112", "deaminaformer"):      (17.711, 1.413, 3),
     ("PRJNA565401_ABEmax", "deaminaformer"): (31.342, 0.564, 3),

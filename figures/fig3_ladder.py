@@ -2,9 +2,8 @@
 """Figure 3 (fig:specificity): the same ladder at three resolutions, three subpanels, each in its own metric.
 Panels A and B are ratios against a null of 1 on matched log axes; panel C is the model rung.
 
-This is _draft_fig3_ladder_panels_rain.py with panel B changed from a percentage of the
-target's own model to the panel ENRICHMENT, so that the gene rung and the position rung are
-read on quantities of the same family: a ratio above, a ratio below, both against a null of 1,
+Panel B reports the panel ENRICHMENT rather than a percentage of the target's own model, so
+that the gene rung and the position rung are read on quantities of the same family: a ratio above, a ratio below, both against a null of 1,
 both on a log axis. Panel A is cut at 6, just above its largest value (5.66), so the two axes
 no longer span the same number of decades and their slopes are NOT comparable by eye. Layout, colours, fan, labels and legend are unchanged.
 
@@ -292,7 +291,7 @@ def main():
     # the manuscript figure: panel B on the transferred panel enrichment, panel C on
     # Spearman over the edited positions
     draw(d, TIER3, "fig3_ladder.pdf", cmetric="sp", bmetric="enr")
-    # the alternatives, kept as drafts so the metric choice stays auditable
+    # the alternative metric choices, kept so the choice made stays auditable
     for bm, btag in (("enr", "enrichment"), ("jac", "jaccardfold")):
         for cm, ctag in (("sp", "spearman"), ("auroc", "auroc")):
             if (bm, cm) == ("enr", "sp"):

@@ -5,8 +5,8 @@ ARMS. The four published baselines plus the full model: k-mer, PWM, structure on
 RNA-FM only and BE-RNAmap. All five are fitted on all fourteen constructs, the three
 ADAR universes included, so the grid has no empty cells. The motif-only MLP is deliberately
 absent. Methods once declared it and tab:ablate never reported it, and it is now out of the story, so it is out of the figure.
-Every enrichment reversal in the earlier drafts was against that arm, which is worth stating
-plainly in the caption rather than letting the reader discover it from a changed tally.
+Every enrichment reversal in that comparison was against the motif arm, which the caption
+states plainly rather than leaving the reader to infer it from a changed tally.
 
 LAYOUT. One row per construct, grouped by deaminase family, a connector from the weakest to
 the strongest arm and a marker per arm. The connector length is the effect, so a construct at

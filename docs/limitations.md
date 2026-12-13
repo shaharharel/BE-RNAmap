@@ -82,3 +82,23 @@ The cancer and pathogenicity annotations draw on COSMIC and OncoKB, which
 require registration and cannot be redistributed. Those analyses are optional
 and are skipped by default. The pipeline and every reported panel metric run
 from free sources alone; see [data_sources.md](data_sources.md).
+
+## The deposited values are a transcription, not a recomputation
+
+Every number in the Zenodo deposit is parsed out of the manuscript's own tables
+by `analysis/build_aggregate_tables.py`, and `analysis/validate_aggregates.py`
+compares each one with the LaTeX cell it came from. That guarantees the deposit
+and the paper agree, and it guarantees nothing about whether either is
+reproducible. Rebuilding a table from the deposit is a formatting step. Only
+running the pipeline and training recomputes a result.
+
+## One supplementary panel has no surviving producer
+
+Supplementary Figure S4 reports two measures of train-to-test similarity. The
+producers for panel A are in `analysis/robustness/`. The producer for panel B,
+the 13-mer containment measure, is not: it is absent from both repositories,
+from their full history, and from every machine used for the work. Its method
+is described in the supplement and its headline value is deposited, but the
+per-dataset values behind the panel survive only as the plotted markers in the
+figure. It has not been rewritten, because a new implementation would not be
+the one that produced the published panel.
