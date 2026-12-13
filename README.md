@@ -33,16 +33,33 @@ docs/          reproduction, data sources, limitations
 tests/         unit and end-to-end tests
 ```
 
-## What this covers
+## Three ways to use this
 
-This repository is the method: public accessions to a ranked susceptibility
-panel. It is not every analysis in the paper.
+These answer different questions and cost different amounts. They are not
+interchangeable, and only the third is reproduction.
 
-Aggregate results behind the figures and tables are deposited separately at
-Zenodo, [doi:10.5281/zenodo.25137527](https://doi.org/10.5281/zenodo.25137527),
-under CC BY 4.0, with a manifest mapping each file to what it supports. The
-figures and tables can be rebuilt from that archive without re-running any
-analysis. No results file is committed here.
+**1. Run the software.** `examples/walkthrough.py` builds a small simulated
+universe, trains on it and reports panel enrichment. Two minutes, no genome, no
+GPU. It shows that the implementation works. It says nothing about how well the
+model predicts real editing, because the labels are simulated.
+
+**2. Read the published numbers.** The aggregate results behind the figures and
+tables are deposited at Zenodo,
+[doi:10.5281/zenodo.25137527](https://doi.org/10.5281/zenodo.25137527), CC BY
+4.0. `berrnamap.aggregates` fetches that archive and returns any deposited
+figure or table as a data frame. This gives machine-readable access to the
+reported values and lets a table be rebuilt in another format. It is not
+recomputation: the deposited values are a checked transcription of the
+manuscript's own tables, so agreement with the paper is by construction, not
+evidence.
+
+**3. Reproduce the results.** Run the pipeline on the public accessions and
+train, as under *Reproduce the paper* below. This recomputes the numbers from
+the sequencing data. It is the only one of the three that tests the result, and
+it costs roughly a terabyte of disk, a CUDA GPU and days for the full corpus.
+
+No results file is committed here, so nothing you see from this repository was
+read out of a stored answer.
 
 ## Install
 
