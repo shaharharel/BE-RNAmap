@@ -1,0 +1,40 @@
+/home/shaharh_quris_ai/.cache/huggingface/modules/transformers_modules/zhihan1996/DNABERT-2-117M/7bce263b15377fc15361f52cfab88f8b586abda0/bert_layers.py:126: UserWarning: Unable to import Triton; defaulting MosaicBERT attention implementation to pytorch (this will reduce throughput when using this model).
+  warnings.warn(
+device cuda
+
+=== BE4max_660112  call threshold 1%  12,000 positives + 12,000 negatives (pool: 244,025 treated calls, 12,000 control calls)
+  RNAOffScan v2: acc 0.718  prec 0.720  rec 0.718  F1 0.717  MCC +0.438  AUROC 0.781
+  RNAOffScan v1: acc 0.640  prec 0.696  rec 0.640  F1 0.612  MCC +0.331  AUROC 0.746
+
+=== BE4max_660112  call threshold 2%  7,194 positives + 7,194 negatives (pool: 147,330 treated calls, 7,194 control calls)
+  RNAOffScan v2: acc 0.734  prec 0.737  rec 0.734  F1 0.733  MCC +0.471  AUROC 0.801
+  RNAOffScan v1: acc 0.657  prec 0.717  rec 0.657  F1 0.632  MCC +0.370  AUROC 0.770
+
+=== BE4max_660112  call threshold 5%  1,512 positives + 1,512 negatives (pool: 46,270 treated calls, 1,512 control calls)
+  RNAOffScan v2: acc 0.762  prec 0.765  rec 0.762  F1 0.761  MCC +0.527  AUROC 0.829
+  RNAOffScan v1: acc 0.688  prec 0.741  rec 0.688  F1 0.670  MCC +0.425  AUROC 0.811
+
+=== BE4max-A3A_660112  call threshold 1%  12,000 positives + 12,000 negatives (pool: 90,472 treated calls, 12,000 control calls)
+  RNAOffScan v2: acc 0.607  prec 0.608  rec 0.607  F1 0.607  MCC +0.215  AUROC 0.632
+  RNAOffScan v1: acc 0.577  prec 0.596  rec 0.577  F1 0.555  MCC +0.172  AUROC 0.613
+
+=== BE4max-A3A_660112  call threshold 2%  10,132 positives + 10,132 negatives (pool: 41,040 treated calls, 10,132 control calls)
+  RNAOffScan v2: acc 0.612  prec 0.612  rec 0.612  F1 0.611  MCC +0.224  AUROC 0.643
+  RNAOffScan v1: acc 0.582  prec 0.601  rec 0.582  F1 0.561  MCC +0.182  AUROC 0.617
+
+=== BE4max-A3A_660112  call threshold 5%  2,395 positives + 2,395 negatives (pool: 10,947 treated calls, 2,395 control calls)
+  RNAOffScan v2: acc 0.620  prec 0.621  rec 0.620  F1 0.619  MCC +0.241  AUROC 0.658
+  RNAOffScan v1: acc 0.607  prec 0.626  rec 0.607  F1 0.592  MCC +0.232  AUROC 0.645
+
+=== BE3_498063  call threshold 1%  12,000 positives + 12,000 negatives (pool: 1,861,979 treated calls, 12,000 control calls)
+  RNAOffScan v2: acc 0.715  prec 0.718  rec 0.715  F1 0.714  MCC +0.433  AUROC 0.779
+  RNAOffScan v1: acc 0.652  prec 0.720  rec 0.652  F1 0.623  MCC +0.366  AUROC 0.746
+
+=== BE3_498063  call threshold 2%  8,364 positives + 8,364 negatives (pool: 1,328,620 treated calls, 8,364 control calls)
+  RNAOffScan v2: acc 0.749  prec 0.759  rec 0.749  F1 0.747  MCC +0.508  AUROC 0.819
+  RNAOffScan v1: acc 0.671  prec 0.751  rec 0.671  F1 0.642  MCC +0.414  AUROC 0.784
+
+=== BE3_498063  call threshold 5%  3,569 positives + 3,569 negatives (pool: 641,870 treated calls, 3,569 control calls)
+  RNAOffScan v2: acc 0.780  prec 0.801  rec 0.780  F1 0.776  MCC +0.581  AUROC 0.858
+  RNAOffScan v1: acc 0.686  prec 0.776  rec 0.686  F1 0.658  MCC +0.453  AUROC 0.826
+
