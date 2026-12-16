@@ -171,7 +171,7 @@ def main():
     # on every row and the nearest baseline is 1.01x behind at worst, which the axis shows.
     y = rowpanel(axA, keys, lambda k, a: ci_val(k, a, "enr"), True,
                  "panel enrichment at the top 0.1%  (x transcriptome-wide index)",
-                 "Coverage-weighted editing index of the predicted panel")
+                 "Editing-index enrichment of the predicted panel")
     axA.set_yticklabels([INFO[k][0] for k in keys], fontsize=5.8)
     for t, k in zip(axA.get_yticklabels(), keys):
         t.set_color(FAMCOL[INFO[k][1]])
@@ -210,7 +210,7 @@ def main():
                    label=ALAB[a]) for a in ARMS]
     hand.append(Line2D([0], [0], marker="$*$", color="none", markerfacecolor=GRAYS[3],
                        markeredgecolor=GRAYS[3], markersize=5,
-                       label="Significance: * $p<0.05$, ** $p<0.01$, ns = not resolved"))
+                       label="Significance: * $P<0.05$, ** $P<0.01$, ns = no significant improvement"))
     fig.legend(handles=hand, loc="lower center", ncol=6, fontsize=5.6,
                bbox_to_anchor=(0.5, -0.02), handletextpad=0.3, columnspacing=1.2)
 
