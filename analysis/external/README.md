@@ -70,3 +70,25 @@ Triton 3.x, which removed `tl.dot(trans_b=...)`. The script therefore disables
 that kernel and lets the model take its own PyTorch attention path, which it
 selects whenever Triton is unavailable. That path keeps fp32 where the Triton
 one downcasts to fp16, and the two agree to the printed precision.
+
+## Scoring the full universes
+
+`harness_check.py` reproduces the published classification accuracy on balanced
+sets. Scoring every eligible position of a construct, which is what Table S15
+reports, is a separate and much larger job, driven by:
+
+- `score_cuda2.py <windows.parquet> <out.parquet> <batch> <v1|v2>` -- scores one
+  window table with either released checkpoint on CUDA. `score_cuda.py` is the
+  earlier single-model variant.
+- `run_v1.sh` -- the loop that produced the STL (`v1`) scores for the three
+  cytidine constructs.
+
+Both import `score_rnaoffscan.py` for the tokenizer, model loading and the
+windowing convention, and both disable the Triton kernel for the reason given
+above.
+
+Inputs are `win_<construct>.parquet`; outputs are
+`sc_v1_<construct>.parquet` and `sc_v2_<construct>.parquet`, carrying
+`chrom, pos, cov_t, rate_t, oof_pred, rnaoffscan_v1|v2`. These scored tables are
+the direct inputs to every Supplementary Table S15 point estimate and are
+archived alongside the windows at `gs://ai-temp/be_score/rnaoffscan/`.
