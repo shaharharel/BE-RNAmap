@@ -103,6 +103,7 @@ coverage-weighted predicted editing index, Levanon's own aggregation applied to 
 predicted rather than the measured rate (experiments/phase10_deliverable/common.py).
 """
 import os
+from collections import Counter
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -281,7 +282,18 @@ def cluster_rows(sub):
         else:
             lab = "mixed"
         out.append((s, e, lab, fm))
-    return order, out
+    # Two blocks can earn the same family label. Number any repeat in block order so the
+    # figure never carries two identical legends.
+    tally = Counter(lab for _, _, lab, _ in out)
+    seen, ROMAN = {}, ["I", "II", "III", "IV", "V", "VI"]
+    numbered = []
+    for s, e, lab, fm in out:
+        if tally[lab] > 1:
+            i = seen.get(lab, 0)
+            seen[lab] = i + 1
+            lab = f"{lab} {ROMAN[i]}" if i < len(ROMAN) else f"{lab} {i + 1}"
+        numbered.append((s, e, lab, fm))
+    return order, numbered
 
 
 # -------------------------------------------------------------------------- panels

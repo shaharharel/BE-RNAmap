@@ -42,6 +42,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+import matplotlib.patheffects as pe
 
 from figstyle import set_style, save, panel_label, DATADIR, GRAYS
 from abl_common import INFO, FAMCOL
@@ -177,21 +178,21 @@ def main():
     ax.text(1.06, ytada, "no endogenous TadA",
             va="center", ha="left", fontsize=5.6, color=FAMCOL["TadA"], zorder=4)
 
-    # The per-row coverage floor, drawn WHITE inside the bar. It cannot reuse the black tick:
-    # that glyph now marks the supervised ceiling, and two different quantities must not share an
-    # encoding. White also puts it where it belongs, inside the coloured bar, so the ink between
-    # the floor and the bar end is the part of the bar that is actually transfer. Ranking by
-    # coverage alone reaches 1.03x on REPAIR and 2.45x on BE4max-A3A, so these bars are not
-    # measured against the 1.0 line and the figure must not imply they are.
+    # The per-row coverage floor, a white tick with a dark halo so one encoding reads both
+    # inside the coloured bar and outside it, where the floor falls below 1.0. It cannot reuse
+    # the black tick: that glyph marks the supervised ceiling, and two different quantities must
+    # not share an encoding. Inside the bar, the ink between the floor and the bar end is the
+    # part of the bar that is actually transfer. Ranking by coverage alone reaches 1.03x on
+    # REPAIR and 2.45x on BE4max-A3A, so these bars are not measured against the 1.0 line and
+    # the figure must not imply they are.
     if FLOOR:
         for yi, (k, _src) in zip(y, ROWS):
             fv = floor(k)
             if fv is None or not np.isfinite(fv):
                 continue
-            inside = fv >= 1.0
             ax.plot([fv, fv], [yi - 0.28, yi + 0.28], "-",
-                    color="white" if inside else "#555555", lw=1.2, zorder=8,
-                    solid_capstyle="butt")
+                    color="white", lw=1.5, zorder=8, solid_capstyle="butt",
+                    path_effects=[pe.withStroke(linewidth=2.3, foreground="#555555")])
     ax.axvline(1.0, color=GRAYS[1], lw=0.7, ls=(0, (1, 2)), zorder=2)
     ax.text(1.0, 1.004, "transcriptome-wide index", transform=ax.get_xaxis_transform(), fontsize=4.6,
             color=GRAYS[3], va="bottom", ha="center")
@@ -225,7 +226,7 @@ def main():
     ax.set_yticklabels(labs, fontsize=6.2)
     for t, f in zip(ax.get_yticklabels(), fams):
         t.set_color(FAMCOL[f])
-    ax.set_xlabel("zero-shot panel enrichment at the top 0.1%  (x transcriptome-wide index)",
+    ax.set_xlabel("Panel enrichment at the top 0.1%  (x transcriptome-wide index)",
                   fontsize=6.4)
     ax.grid(axis="x", color=GRAYS[0], lw=0.35, alpha=0.5, zorder=0)
     ax.set_axisbelow(True)
@@ -238,9 +239,11 @@ def main():
 
     hand = [plt.Rectangle((0, 0), 1, 1, color=SCOL[s], label=SLAB[s])
             for s in ("endo_rAPOBEC1", "endo_A3A", "endo_ADAR")]
+    hand.append(Line2D([0], [0], marker="|", color="white", markeredgewidth=1.1,
+                       markersize=5.0, linestyle="none", label="coverage-only reference",
+                       path_effects=[pe.withStroke(linewidth=2.3, foreground="#555555")]))
     hand.append(Line2D([0], [0], marker="|", color="#222222", markeredgewidth=1.1,
-                       markersize=5.0, linestyle="none",
-                       label="same construct, trained on its own labels: the target-trained reference"))
+                       markersize=5.0, linestyle="none", label="target-trained reference"))
     fig.legend(handles=hand, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=1,
                fontsize=5.6, handlelength=1.4, handletextpad=0.5, frameon=False)
 
